@@ -1,0 +1,220 @@
+/**
+ * All editable event content lives here.
+ *
+ * Anything set to `null` shows on the site as "to be announced".
+ * Fill it in and every page updates, including the countdown and Register buttons.
+ */
+
+export const event = {
+  name: "PEARL 2027",
+  fullName: "Partnerships for Exchange Acceleration and Regional Leadership",
+  host: "AIESEC in Sri Lanka",
+
+  /** Start of the conference, with the Sri Lankan offset, e.g. "2027-03-12T09:00:00+05:30" */
+  startDate: null as string | null,
+  /** Human readable, e.g. "12 to 16 March 2027" */
+  dateLabel: null as string | null,
+  /** e.g. "Bentota, Sri Lanka" */
+  venue: null as string | null,
+  /** Link to the sign-up form, e.g. "https://forms.gle/..." */
+  registrationUrl: null as string | null,
+  /** e.g. "pearl@example.org" */
+  contactEmail: null as string | null,
+
+  social: [] as { label: string; href: string }[],
+
+  /** Set to false once the programme on the Agenda page is final. */
+  agendaIsDraft: true,
+};
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/agenda", label: "Agenda" },
+  { href: "/delegate-guide", label: "Delegate guide" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export const pillars = [
+  {
+    title: "Partnerships",
+    summary: "Meet the entities you want to work with, in the same room.",
+    detail:
+      "Dedicated time to match supply with demand, agree on shared targets, and leave with partnerships that have named owners and next steps.",
+    tone: "lagoon",
+  },
+  {
+    title: "Exchange acceleration",
+    summary: "Turn plans into more exchanges, delivered well.",
+    detail:
+      "Compare what is working across the funnel, from first sign-up to realisation, and take home practices you can apply in your next term.",
+    tone: "lotus",
+  },
+  {
+    title: "Regional leadership",
+    summary: "Grow as a leader who thinks beyond one border.",
+    detail:
+      "Work through shared regional challenges with peers, and build the relationships that make collaboration last after the conference ends.",
+    tone: "tea",
+  },
+] as const;
+
+export const highlights = [
+  {
+    title: "Opening ceremony",
+    text: "A Sri Lankan welcome with drummers, dancers and the lighting of the traditional oil lamp.",
+    scene: "lamp",
+  },
+  {
+    title: "Partnership meetings",
+    text: "Focused one-to-one and group meetings to plan exchange cooperation.",
+    scene: "lagoon",
+  },
+  {
+    title: "Global Village",
+    text: "Delegations share food, dress and stories from home.",
+    scene: "village",
+  },
+  {
+    title: "Gala night",
+    text: "A closing evening to recognise people and celebrate what you built together.",
+    scene: "night",
+  },
+] as const;
+
+export const places = [
+  {
+    id: "coast",
+    name: "The southern coast",
+    text: "Palm-lined beaches, the old ramparts of Galle Fort, and whale watching off Mirissa in season.",
+  },
+  {
+    id: "hills",
+    name: "Hill country",
+    text: "Cool mist over tea estates around Nuwara Eliya and Ella, with one of the most loved train rides anywhere.",
+  },
+  {
+    id: "heritage",
+    name: "The Cultural Triangle",
+    text: "Sigiriya's 5th-century rock fortress, and the ancient cities of Anuradhapura and Polonnaruwa.",
+  },
+  {
+    id: "colombo",
+    name: "Colombo",
+    text: "The Lotus Tower on the skyline, sunsets at Galle Face Green, and street food by the sea.",
+  },
+] as const;
+
+export const agenda = [
+  {
+    day: "Day 1",
+    theme: "Arrive and connect",
+    sessions: [
+      { title: "Delegate check-in", note: "Collect your delegate pack and settle in." },
+      { title: "Opening ceremony", note: "Welcome from the host and the lighting of the oil lamp." },
+      { title: "Getting to know the region", note: "Meet the other delegations." },
+    ],
+  },
+  {
+    day: "Day 2",
+    theme: "Partnerships",
+    sessions: [
+      { title: "Regional realities", note: "Where each entity stands and what it needs." },
+      { title: "Partnership meetings", note: "Match supply and demand with potential partners." },
+      { title: "Global Village", note: "An evening of cultures from every delegation." },
+    ],
+  },
+  {
+    day: "Day 3",
+    theme: "Exchange acceleration",
+    sessions: [
+      { title: "Practice sharing", note: "What is working across the exchange funnel." },
+      { title: "Joint planning", note: "Build action plans with your partners." },
+      { title: "Island experience", note: "Time to see Sri Lanka together." },
+    ],
+  },
+  {
+    day: "Day 4",
+    theme: "Regional leadership",
+    sessions: [
+      { title: "Leadership spaces", note: "Work on the challenges the region shares." },
+      { title: "Commitments", note: "Confirm targets, owners and follow-up dates." },
+      { title: "Gala night and closing", note: "Recognition, celebration and farewell." },
+    ],
+  },
+];
+
+export const travelFacts = [
+  { label: "Main airport", value: "Bandaranaike International (CMB), near Colombo" },
+  { label: "Time zone", value: "UTC+5:30" },
+  { label: "Currency", value: "Sri Lankan rupee (LKR)" },
+  { label: "Power", value: "230 V, 50 Hz. Plug types D and G are common" },
+  { label: "Languages", value: "Sinhala and Tamil. English is widely spoken" },
+  { label: "Emergencies", value: "Police 119. Ambulance 1990" },
+];
+
+export const guide = [
+  {
+    title: "Visa and entry",
+    items: [
+      "Most visitors need an Electronic Travel Authorisation (ETA) before arrival. Apply only through the official site, eta.gov.lk.",
+      "Rules and fees differ by nationality and can change, so check them before you book flights.",
+      "Make sure your passport is valid for at least six months from your arrival date.",
+    ],
+  },
+  {
+    title: "Weather and packing",
+    items: [
+      "The coast and lowlands are warm and humid all year. The hills are noticeably cooler.",
+      "Pack light, breathable clothes, a light layer, a rain jacket or umbrella, sunscreen and insect repellent.",
+      "Bring formal wear for the ceremonies and your national dress or items for Global Village.",
+    ],
+  },
+  {
+    title: "Local customs",
+    items: [
+      "At temples, cover shoulders and knees, and take off shoes and hats.",
+      "Never pose for photos with your back to a Buddha statue.",
+      "Ask before photographing people, and use your right hand to give or receive things.",
+    ],
+  },
+  {
+    title: "Health and safety",
+    items: [
+      "Arrange travel insurance that covers the full length of your stay.",
+      "Drink bottled or filtered water, and carry any prescription medicine you need.",
+      "See your doctor about recommended vaccinations a few weeks before you travel.",
+    ],
+  },
+];
+
+export const faqs = [
+  {
+    q: "What does PEARL stand for?",
+    a: "Partnerships for Exchange Acceleration and Regional Leadership.",
+  },
+  {
+    q: "Who is organising the conference?",
+    a: "PEARL 2027 is organised by AIESEC in Sri Lanka.",
+  },
+  {
+    q: "When and where is it?",
+    a: "The dates and venue will be published on this site once they are confirmed.",
+  },
+  {
+    q: "How much is the delegate fee?",
+    a: "The fee and what it covers will be published when registration opens.",
+  },
+  {
+    q: "Do I need a visa?",
+    a: "Most visitors need an Electronic Travel Authorisation. See the delegate guide, and confirm the current rules at eta.gov.lk.",
+  },
+  {
+    q: "Can I get an invitation letter?",
+    a: "Details on requesting an invitation letter will be shared with registration information.",
+  },
+  {
+    q: "What if I have dietary or access needs?",
+    a: "Tell us when you register so the organising team can plan for them.",
+  },
+];

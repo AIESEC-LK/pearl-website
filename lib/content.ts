@@ -16,8 +16,8 @@ export const event = {
   dateLabel: null as string | null,
   /** e.g. "Bentota, Sri Lanka" */
   venue: null as string | null,
-  /** Link to the sign-up form, e.g. "https://forms.gle/..." */
-  registrationUrl: null as string | null,
+  /** Delegate fee in cents. SAMPLE FIGURE: replace it before taking real payments. */
+  fee: { amountCents: 10000, currency: "USD" },
   /** e.g. "pearl@example.org" */
   contactEmail: null as string | null,
 

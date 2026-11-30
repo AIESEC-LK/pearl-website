@@ -3,31 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { event, nav } from "@/lib/content";
 import emblem from "@/public/brand/emblem.png";
 import wordmark from "@/public/brand/wordmark.png";
 import { RegisterButton } from "./RegisterButton";
 
-export function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const links = nav.map((item) => {
+function LinkItems({ pathname, onClick }: { pathname: string | null; onClick: () => void }) {
+  return nav.map((item) => {
     const active = pathname === item.href;
     return (
       <li key={item.href}>
         <Link
           href={item.href}
           aria-current={active ? "page" : undefined}
-          onClick={() => setOpen(false)}
+          onClick={onClick}
           className={`flex min-h-11 items-center border-b-2 font-bold transition-colors ${
             active
               ? "border-lotus-600 text-ocean-900"
@@ -39,6 +29,31 @@ export function SiteHeader() {
       </li>
     );
   });
+}
+
+function CurrentLinkItems({ onClick }: { onClick: () => void }) {
+  return <LinkItems pathname={usePathname()} onClick={onClick} />;
+}
+
+/** On pages with a variable address, the current page is only known at request time. */
+function NavLinks({ onClick }: { onClick: () => void }) {
+  return (
+    <Suspense fallback={<LinkItems pathname={null} onClick={onClick} />}>
+      <CurrentLinkItems onClick={onClick} />
+    </Suspense>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-ocean-900/10 bg-pearl/95 backdrop-blur">
@@ -49,7 +64,9 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">{links}</ul>
+          <ul className="flex items-center gap-8">
+            <NavLinks onClick={close} />
+          </ul>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -70,7 +87,9 @@ export function SiteHeader() {
       </div>
 
       <nav id="mobile-menu" aria-label="Main" hidden={!open} className="border-t border-ocean-900/10 bg-pearl lg:hidden">
-        <ul className="shell flex flex-col py-3">{links}</ul>
+        <ul className="shell flex flex-col py-3">
+          <NavLinks onClick={close} />
+        </ul>
         <div className="shell pb-5 sm:hidden">
           <RegisterButton className="btn btn-primary w-full" onClick={() => setOpen(false)} />
         </div>

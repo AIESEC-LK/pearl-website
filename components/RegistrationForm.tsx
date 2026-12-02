@@ -27,8 +27,13 @@ const labels: Record<FieldName, string> = {
   consent: "Consent",
 };
 
-const control =
-  "mt-2 block w-full min-h-12 rounded-xl border-2 border-ocean-900/25 bg-white px-4 py-2.5 text-base text-ink focus:border-lagoon-600 aria-invalid:border-lotus-600";
+const control = "field";
+const legend = "mb-6 flex w-full items-baseline gap-4 border-t border-ocean-900/15 pt-8 text-3xl font-semibold sm:text-4xl";
+const step = (n: number) => (
+  <span aria-hidden="true" className="numeral text-lg text-coral-500">
+    {String(n).padStart(2, "0")}
+  </span>
+);
 
 export function RegistrationForm() {
   const [state, action, pending] = useActionState(submitRegistration, initialState);
@@ -56,7 +61,7 @@ export function RegistrationForm() {
 
   const error = (name: FieldName) =>
     state.errors[name] && (
-      <p id={`${name}-error`} className="mt-1.5 font-bold text-lotus-700">
+      <p id={`${name}-error`} className="mt-2 font-semibold text-lotus-700">
         {state.errors[name]}
       </p>
     );
@@ -68,7 +73,7 @@ export function RegistrationForm() {
   ) {
     return (
       <div>
-        <label htmlFor={name} className="font-bold">
+        <label htmlFor={name} className="font-semibold">
           {labels[name]}
           {optional && <span className="font-normal text-ink-soft"> (optional)</span>}
         </label>
@@ -86,7 +91,7 @@ export function RegistrationForm() {
   function select(name: "role" | "dietary", options: readonly string[], placeholder: string) {
     return (
       <div>
-        <label htmlFor={name} className="font-bold">
+        <label htmlFor={name} className="font-semibold">
           {labels[name]}
         </label>
         <select {...describe(name)} required defaultValue="" className={control}>
@@ -106,7 +111,7 @@ export function RegistrationForm() {
     <form
       action={action}
       noValidate
-      className="space-y-12"
+      className="space-y-14"
       onSubmit={(e) => {
         // Submitting this way keeps what was typed when the server reports a problem.
         e.preventDefault();
@@ -115,8 +120,8 @@ export function RegistrationForm() {
       }}
     >
       {hasProblem && (
-        <div ref={summary} tabIndex={-1} role="alert" className="rounded-2xl border-l-8 border-lotus-600 bg-lotus-100 p-5">
-          <p className="text-lg font-bold">{state.message ?? "Check these details and try again"}</p>
+        <div ref={summary} tabIndex={-1} role="alert" className="border-l-4 border-lotus-600 bg-lotus-100 p-6">
+          <p className="text-lg font-semibold">{state.message ?? "Check these details and try again"}</p>
           {errorList.length > 0 && (
             <ul className="mt-2">
               {errorList.map(([name, text]) => (
@@ -132,7 +137,10 @@ export function RegistrationForm() {
       )}
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 font-display text-3xl font-extrabold">About you</legend>
+        <legend className={legend}>
+          {step(1)}
+          About you
+        </legend>
         {input("fullName", { autoComplete: "name" })}
         <div className="grid gap-5 sm:grid-cols-2">
           {input("email", { type: "email", autoComplete: "email" })}
@@ -142,7 +150,10 @@ export function RegistrationForm() {
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 font-display text-3xl font-extrabold">Your AIESEC role</legend>
+        <legend className={legend}>
+          {step(2)}
+          Your AIESEC role
+        </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {input("entity", { hint: "For example, AIESEC in Sri Lanka" })}
           {select("role", roles, "Choose a role")}
@@ -150,18 +161,24 @@ export function RegistrationForm() {
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 font-display text-3xl font-extrabold">Your stay</legend>
+        <legend className={legend}>
+          {step(3)}
+          Your stay
+        </legend>
         {select("dietary", dietaryOptions, "Choose a preference")}
         {input("dietaryNotes", { optional: true })}
         {input("accessNotes", { optional: true, hint: "Only share what the organisers need to plan for you" })}
         <label className="flex min-h-11 cursor-pointer items-start gap-3">
-          <input type="checkbox" name="needsInvitation" id="needsInvitation" className="mt-1 size-5 accent-lotus-600" />
+          <input type="checkbox" name="needsInvitation" id="needsInvitation" className="mt-0.5 size-5 shrink-0 accent-lotus-600" />
           <span>I need an invitation letter for my visa. The team will contact me for passport details.</span>
         </label>
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="mb-5 font-display text-3xl font-extrabold">Emergency contact</legend>
+        <legend className={legend}>
+          {step(4)}
+          Emergency contact
+        </legend>
         <div className="grid gap-5 sm:grid-cols-2">
           {input("emergencyName")}
           {input("emergencyPhone", { type: "tel", hint: "Include the country code" })}
@@ -178,14 +195,14 @@ export function RegistrationForm() {
 
       <div>
         <label className="flex min-h-11 cursor-pointer items-start gap-3">
-          <input type="checkbox" {...describe("consent")} required className="mt-1 size-5 accent-lotus-600" />
+          <input type="checkbox" {...describe("consent")} required className="mt-0.5 size-5 shrink-0 accent-lotus-600" />
           <span>
             I agree that AIESEC in Sri Lanka may use these details to organise PEARL 2027, and I have permission to share
             my emergency contact.
           </span>
         </label>
         {error("consent")}
-        <button type="submit" disabled={pending} className="btn btn-primary mt-6 w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+        <button type="submit" disabled={pending} className="btn btn-primary btn-lg mt-8 w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
           {pending ? "Saving your details" : "Continue to payment"}
         </button>
       </div>

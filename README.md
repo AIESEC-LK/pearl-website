@@ -65,9 +65,10 @@ The FAQ answers, programme, highlights and delegate guide are in the same file. 
 
 - `app/` pages: home, about, agenda, delegate guide, FAQ, registration and test payment
 - `lib/server/` database queries and payment provider
-- `components/Landscape.tsx` the animated island scene on the home page
-- `components/SceneArt.tsx` illustrations for highlights and places
-- `app/globals.css` colour palette and shared styles
+- `lib/photos.ts` every photograph, its alt text and its licence credit (shown in the footer)
+- `public/photos/` the photographs. They are licensed stand-ins from Wikimedia Commons: replace them with AIESEC in Sri Lanka's own photographs when available
+- `components/WordHighlight.tsx`, `components/PhotoChapters.tsx` the two scroll moments on the home page
+- `app/globals.css` colour palette, type scale, buttons, links and motion
 - `public/brand/` logo files cut from the original artwork
 
 Before going live, set `metadataBase` in `app/layout.tsx` to the real domain so link previews resolve.

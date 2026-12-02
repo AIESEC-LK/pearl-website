@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { RegisterSection } from "@/components/RegisterSection";
 import { agenda, event } from "@/lib/content";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -11,52 +12,68 @@ export const metadata: Metadata = {
 export default function Agenda() {
   return (
     <>
-      <PageHero title="Agenda" intro="From arrival to the closing gala, one day at a time." />
-
-      <div className="shell py-14">
-        {event.agendaIsDraft && (
-          <p role="note" className="rounded-2xl border-l-8 border-saffron-300 bg-shell p-5 text-lg">
-            <strong>This is a draft programme.</strong> Sessions, their order and the number of days may change. Times
-            will be added once confirmed.
-          </p>
-        )}
-
-        <nav aria-label="Jump to a day" className="mt-8">
-          <ul className="flex flex-wrap gap-3">
+      <PageHero title="Agenda" intro="From arrival to the closing gala, one day at a time." photo={photos.agenda} focus="50% 40%">
+        <nav aria-label="Jump to a day">
+          <ul className="flex flex-wrap gap-2">
             {agenda.map((d, i) => (
               <li key={d.day}>
-                <a href={`#day-${i + 1}`} className="btn btn-outline">
+                <a href={`#day-${i + 1}`} className="btn btn-outline min-h-11 px-5">
                   {d.day}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+      </PageHero>
 
-        {agenda.map((d, i) => (
-          <section
-            key={d.day}
-            id={`day-${i + 1}`}
-            aria-labelledby={`day-${i + 1}-title`}
-            className="mt-14 grid gap-6 border-t border-ocean-900/15 pt-10 lg:grid-cols-[1fr_1.8fr]"
-          >
-            <div>
-              <h2 id={`day-${i + 1}-title`} className="text-4xl font-extrabold text-ocean-900">
-                {d.day}
-              </h2>
-              <p className="mt-2 text-xl text-lotus-600">{d.theme}</p>
-            </div>
-            <ol className="relative border-l-2 border-lagoon-400 pl-8">
-              {d.sessions.map((s) => (
-                <li key={s.title} className="relative pb-8 last:pb-0">
-                  <span aria-hidden="true" className="absolute top-1.5 -left-[2.5rem] size-3.5 rounded-full border-2 border-lagoon-600 bg-pearl" />
-                  <h3 className="text-2xl font-bold">{s.title}</h3>
-                  <p className="mt-1 text-ink-soft">{s.note}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
+      <div className="shell section">
+        {event.agendaIsDraft && (
+          <p role="note" className="mb-16 flex max-w-3xl gap-4 border-l-2 border-saffron-300 pl-5 text-lg text-ink-soft">
+            <span>
+              <strong className="text-ink">This is a draft programme.</strong> Sessions, their order and the number of
+              days may change. Times will be added once confirmed.
+            </span>
+          </p>
+        )}
+
+        <div className="border-t border-ocean-900/15">
+          {agenda.map((d, i) => (
+            <section
+              key={d.day}
+              id={`day-${i + 1}`}
+              aria-labelledby={`day-${i + 1}-title`}
+              className="grid gap-6 border-b border-ocean-900/15 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12"
+            >
+              <div className="flex items-baseline gap-5 lg:col-span-5 lg:block">
+                <p aria-hidden="true" className="numeral text-7xl text-coral-500 sm:text-8xl lg:text-[8.5rem]">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <div className="lg:mt-6">
+                  <h2 id={`day-${i + 1}-title`} className="label text-ink-soft">
+                    {d.day}
+                  </h2>
+                  <p className="h-card mt-1 text-ocean-900">{d.theme}</p>
+                </div>
+              </div>
+              <ol className="lg:col-span-7 lg:pt-4">
+                {d.sessions.map((s, j) => (
+                  <li
+                    key={s.title}
+                    className="grid gap-1 border-t border-ocean-900/10 py-5 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_1fr] sm:gap-4"
+                  >
+                    <span aria-hidden="true" className="numeral pt-1 text-sm text-ink-soft">
+                      {i + 1}.{j + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">{s.title}</h3>
+                      <p className="mt-1.5 text-ink-soft">{s.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
       </div>
 
       <RegisterSection />

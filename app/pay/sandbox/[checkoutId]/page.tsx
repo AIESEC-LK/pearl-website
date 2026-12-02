@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 /** Stands in for the gateway's hosted payment page. It deliberately has no card fields. */
 export default function Page({ params }: PageProps<"/pay/sandbox/[checkoutId]">) {
   return (
-    <div className="shell max-w-xl! py-16">
+    <div className="shell max-w-xl! pt-14 pb-24 sm:pt-20">
       <Suspense fallback={<p role="status">Opening the test payment</p>}>
         {params.then(({ checkoutId }) => (
           <Checkout checkoutId={checkoutId} />
@@ -33,15 +33,15 @@ function Checkout({ checkoutId }: { checkoutId: string }) {
   if (!payment || payment.provider !== "mock") notFound();
 
   return (
-    <div className="rounded-3xl border-4 border-dashed border-saffron-300 bg-white p-8">
-      <h1 className="text-4xl font-extrabold">Test payment</h1>
-      <p className="mt-3">
+    <div className="border-2 border-dashed border-saffron-300 bg-white p-8 sm:p-10">
+      <h1 className="h-section">Test payment</h1>
+      <p className="mt-4 text-ink-soft">
         This page imitates a payment gateway. <strong>No money moves.</strong> Never enter real card or bank details here.
       </p>
 
-      <dl className="mt-6 rounded-2xl bg-shell p-5">
+      <dl className="mt-8 bg-shell p-6">
         <dt className="text-ink-soft">Amount for {payment.reference}</dt>
-        <dd className="font-display text-4xl font-extrabold">{formatMoney(payment.amount_cents, payment.currency)}</dd>
+        <dd className="numeral mt-1 text-5xl">{formatMoney(payment.amount_cents, payment.currency)}</dd>
       </dl>
 
       {payment.status === "created" ? (

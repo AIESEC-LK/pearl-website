@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Arrow } from "@/components/Arrow";
 import { IslandExplorer } from "@/components/IslandExplorer";
 import { PageHero } from "@/components/PageHero";
 import { RegisterSection } from "@/components/RegisterSection";
 import { event, guide, travelFacts } from "@/lib/content";
+import { photos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Delegate guide",
@@ -12,53 +14,72 @@ export const metadata: Metadata = {
 export default function DelegateGuide() {
   return (
     <>
-      <PageHero title="Delegate guide" intro="What to sort out before you fly to Sri Lanka, and what to expect when you land." />
+      <PageHero
+        title="Delegate guide"
+        intro="What to sort out before you fly to Sri Lanka, and what to expect when you land."
+        photo={photos.guide}
+        focus="50% 55%"
+      />
 
-      <section aria-labelledby="basics-title" className="py-16">
-        <div className="shell">
-          <h2 id="basics-title" className="h-section">
-            Travel basics
-          </h2>
-          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="basics-title" className="section">
+        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 id="basics-title" className="h-section">
+              Travel basics
+            </h2>
+            <p className="mt-6 max-w-sm text-ink-soft">
+              Venue directions and airport transfer details will be added once the venue is announced.
+            </p>
+          </div>
+          <dl className="grid border-t border-ocean-900/15 sm:grid-cols-2 lg:col-span-8">
             {travelFacts.map((f) => (
-              <div key={f.label} className="rounded-2xl bg-lagoon-100 p-6">
-                <dt className="text-ink-soft">{f.label}</dt>
-                <dd className="mt-1 text-xl font-bold">{f.value}</dd>
+              <div key={f.label} className="border-b border-ocean-900/15 py-6 sm:pr-8 sm:even:pl-8 sm:even:pr-0">
+                <dt className="label text-lagoon-600">{f.label}</dt>
+                <dd className="mt-2 text-xl font-semibold text-ocean-900">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6 max-w-2xl text-ink-soft">
-            Venue directions and airport transfer details will be added once the venue is announced.
-          </p>
         </div>
       </section>
 
-      <section aria-labelledby="prepare-title" className="bg-shell py-16">
+      <section aria-labelledby="prepare-title" className="section bg-shell">
         <div className="shell">
-          <h2 id="prepare-title" className="h-section">
-            Before you travel
-          </h2>
-          <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-2">
-            {guide.map((g) => (
-              <div key={g.title}>
-                <h3 className="text-3xl font-extrabold">{g.title}</h3>
-                <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-lotus-600">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 id="prepare-title" className="h-section lg:col-span-7">
+              Before you travel
+            </h2>
+            <div className="lg:col-span-5">
+              <a href="https://www.eta.gov.lk" className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                Open the official ETA site
+                <Arrow />
+              </a>
+            </div>
+          </div>
+          <div className="mt-14 grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {guide.map((g, i) => (
+              <div key={g.title} className="border-t border-ocean-900/15 pt-8">
+                <h3 className="flex items-baseline gap-4 text-3xl font-semibold">
+                  <span aria-hidden="true" className="numeral text-lg text-coral-500">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {g.title}
+                </h3>
+                <ul className="mt-6 space-y-4 pl-9">
                   {g.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item} className="relative text-ink-soft before:absolute before:top-[0.7em] before:-left-5 before:h-px before:w-2.5 before:bg-coral-500">
+                      {item}
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-          <a href="https://www.eta.gov.lk" className="btn btn-outline mt-10" target="_blank" rel="noopener noreferrer">
-            Open the official ETA site
-          </a>
         </div>
       </section>
 
-      <section aria-labelledby="explore-title" className="py-16">
+      <section aria-labelledby="explore-title" className="section">
         <div className="shell">
-          <h2 id="explore-title" className="h-section mb-8">
+          <h2 id="explore-title" className="h-section mb-12 max-w-3xl lg:mb-16">
             Around {event.venue ?? "the island"}
           </h2>
           <IslandExplorer />

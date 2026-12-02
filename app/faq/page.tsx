@@ -13,18 +13,18 @@ export default function Faq() {
     <>
       <PageHero title="Questions and answers" intro="Quick answers for delegates. We will add more as details are confirmed." />
 
-      <div className="shell max-w-3xl! py-16">
-        {faqs.map((item) => (
-          <details key={item.q} name="faq" className="group border-b border-ocean-900/15">
-            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl font-bold [&::-webkit-details-marker]:hidden">
-              {item.q}
-              <svg viewBox="0 0 24 24" className="size-6 shrink-0 text-lotus-600 transition-transform duration-200 group-open:rotate-45" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </summary>
-            <p className="pb-6 text-lg text-ink-soft">{item.a}</p>
-          </details>
-        ))}
+      {/* Every answer stays open, so the page can be scanned and searched in one go. */}
+      <div className="shell pt-14 pb-24 sm:pt-20 lg:pb-32">
+        <dl className="border-t border-ocean-900/15">
+          {faqs.map((item) => (
+            <div key={item.q} className="grid gap-3 border-b border-ocean-900/15 py-8 lg:grid-cols-12 lg:gap-12 lg:py-10">
+              <dt className="font-display text-2xl font-semibold tracking-[-0.02em] text-ocean-900 [font-variation-settings:'opsz'_96] sm:text-[1.75rem] lg:col-span-6">
+                {item.q}
+              </dt>
+              <dd className="lead text-ink-soft lg:col-span-6 lg:pt-1">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       <RegisterSection />

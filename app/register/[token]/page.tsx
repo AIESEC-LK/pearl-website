@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function Page({ params }: PageProps<"/register/[token]">) {
   return (
-    <div className="shell max-w-2xl! py-16">
+    <div className="shell max-w-3xl! pt-14 pb-24 sm:pt-20 lg:pb-32">
       <Suspense fallback={<p role="status">Loading your registration</p>}>
         {params.then(({ token }) => (
           <Status token={token} />
@@ -63,21 +63,22 @@ function Status({ token }: { token: string }) {
 
   return (
     <>
-      <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-lg text-ink-soft">{message}</p>
+      <p className="label text-coral-500">{confirmed ? "Registration confirmed" : "Your registration"}</p>
+      <h1 className="h-section mt-4">{title}</h1>
+      <p className="lead mt-5 text-ink-soft">{message}</p>
 
-      <dl className={`petal mt-8 p-8 ${confirmed ? "bg-tea-100" : "bg-shell"}`}>
+      <dl className={`mt-10 border-t-4 px-6 py-4 sm:px-8 ${confirmed ? "border-tea-600 bg-tea-100" : "border-coral-500 bg-shell"}`}>
         {details.map(([label, value]) => (
-          <div key={label} className="flex flex-wrap justify-between gap-x-6 border-b border-ocean-900/10 py-3 last:border-b-0">
+          <div key={label} className="flex flex-wrap justify-between gap-x-6 border-b border-ocean-900/10 py-4 last:border-b-0">
             <dt className="text-ink-soft">{label}</dt>
-            <dd className="font-bold break-all">{value}</dd>
+            <dd className="font-semibold break-all">{value}</dd>
           </div>
         ))}
       </dl>
 
-      {canPay && <p className="mt-6">Bookmark this page so you can come back to it. We do not send emails yet.</p>}
+      {canPay && <p className="mt-6 text-ink-soft">Bookmark this page so you can come back to it. We do not send emails yet.</p>}
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-8 flex flex-wrap gap-3">
         {canPay && (
           <form action={startPayment.bind(null, token)}>
             <SubmitButton pendingLabel="Opening payment">

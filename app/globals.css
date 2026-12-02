@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
-/* Colours taken from the Pearl logo and the Sri Lankan landscape. */
+/*
+ * PEARL 2027 design system.
+ * Colours come from the logo: ocean navy waves, lagoon teal leaf, lotus petals,
+ * the coral "2027" and the pearl itself. Grounds stay flat; photographs carry the colour.
+ */
 @theme {
   --color-ocean-950: #04202f;
   --color-ocean-900: #082f45;
+  --color-ocean-800: #0b3b55;
   --color-ocean-700: #0f4c66;
   --color-lagoon-600: #16707a;
   --color-lagoon-400: #4fb3b0;
@@ -14,23 +19,51 @@
   --color-lotus-700: #a91f3d;
   --color-lotus-600: #c92a4b;
   --color-lotus-100: #fbe3e6;
+  --color-coral-500: #e5795a;
+  --color-coral-300: #f4a68c;
   --color-coral-400: #ff8f6b;
   --color-saffron-300: #f6c45c;
   --color-pearl: #fbf9f7;
   --color-shell: #f3ece8;
+  --color-sand: #eadfd8;
   --color-ink: #0b2433;
   --color-ink-soft: #47606e;
+
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --font-display: var(--font-bodoni), "Bodoni MT", Didot, serif;
-  --font-sans: var(--font-lato), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
 }
 
 @layer base {
+  :root {
+    --header-h: 4.5rem;
+    --gutter: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --gutter: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    :root {
+      --gutter: 4.5rem;
+    }
+  }
+
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: var(--header-h);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -42,9 +75,12 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  legend {
     font-family: var(--font-display);
-    line-height: 1.1;
+    font-variation-settings: "opsz" 96;
+    line-height: 1;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -52,9 +88,14 @@
     text-wrap: pretty;
   }
 
+  ::selection {
+    background: var(--color-coral-300);
+    color: var(--color-ocean-950);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-lotus-600);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-lotus-600);
+    outline-offset: 2px;
   }
 
   .on-dark :focus-visible {
@@ -63,36 +104,106 @@
 }
 
 @layer components {
+  /* The one content width: equal edges left and right on every section. */
   .shell {
-    width: min(100% - 2.5rem, 72rem);
+    width: min(100% - var(--gutter) * 2, 84rem);
     margin-inline: auto;
   }
 
+  .section {
+    padding-block: clamp(5rem, 3.5rem + 6vw, 9rem);
+  }
+
+  /* On large screens a home section fills the screen under the header. */
+  .section-screen {
+    @media (min-width: 1024px) {
+      min-height: calc(100svh - var(--header-h));
+    }
+  }
+
+  .h-hero {
+    font-size: clamp(2.75rem, 1.2rem + 5.4vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.038em;
+    line-height: 0.95;
+  }
+
   .h-section {
-    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-    font-weight: 800;
+    font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
   }
 
-  /* Two opposite corners rounded like a lotus petal. */
-  .petal {
-    border-radius: 3.5rem 0.75rem;
+  .h-card {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96;
+    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
   }
 
+  .lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+  }
+
+  /* A small sentence-case label: a section number or a fact name. */
+  .label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .numeral {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Buttons: step up on hover, sink on press. */
   .btn {
     display: inline-flex;
     min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border: 2px solid transparent;
+    gap: 0.625rem;
+    border: 1.5px solid transparent;
     border-radius: 999px;
-    padding: 0.625rem 1.75rem;
-    font-weight: 700;
+    padding: 0.625rem 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
     cursor: pointer;
     transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      border-color 200ms ease;
+      background-color 150ms var(--ease-ui),
+      border-color 150ms var(--ease-ui),
+      color 150ms var(--ease-ui),
+      transform 150ms var(--ease-ui);
+  }
+
+  .btn-lg {
+    min-height: 3.5rem;
+    padding-inline: 1.875rem;
+    font-size: 1.0625rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+
+  .btn:disabled {
+    transform: none;
   }
 
   .btn-primary {
@@ -105,75 +216,217 @@
   }
 
   .btn-outline {
-    border-color: var(--color-ocean-900);
+    border-color: rgb(8 47 69 / 0.35);
     color: var(--color-ocean-900);
   }
 
   .btn-outline:hover {
-    background: var(--color-ocean-900);
-    color: #fff;
+    border-color: var(--color-ocean-900);
+    background: rgb(8 47 69 / 0.05);
   }
 
   .btn-light {
-    border-color: rgb(255 255 255 / 0.7);
+    border-color: rgb(255 255 255 / 0.55);
     color: #fff;
   }
 
   .btn-light:hover {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .btn .arrow {
+    transition: transform 150ms var(--ease-ui);
+  }
+
+  .btn:hover .arrow,
+  .link:hover .arrow {
+    transform: translateX(3px);
+  }
+
+  /* Links: a faint hairline at rest, an ink line draws left to right on hover. */
+  .link {
+    background:
+      linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat,
+      linear-gradient(color-mix(in srgb, currentColor 30%, transparent), color-mix(in srgb, currentColor 30%, transparent)) left bottom / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 150ms var(--ease-ui);
+  }
+
+  .link:hover {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.625rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 150ms var(--ease-ui);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    background: var(--color-lotus-600);
+  }
+
+  /* A photograph inside a link zooms gently within its frame. */
+  .frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sand);
+  }
+
+  .frame img {
+    transition: transform 400ms var(--ease-ui);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .frame img,
+    .zoom:hover img {
+      transform: scale(1.03);
+      transition-duration: 600ms;
+    }
+  }
+
+  /* Form fields */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    margin-top: 0.5rem;
+    border: 1.5px solid rgb(8 47 69 / 0.22);
+    border-radius: 0.625rem;
     background: #fff;
-    color: var(--color-ocean-900);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition:
+      border-color 140ms var(--ease-ui),
+      box-shadow 140ms var(--ease-ui);
+  }
+
+  .field:hover {
+    border-color: rgb(8 47 69 / 0.4);
+  }
+
+  .field:focus {
+    border-color: var(--color-lagoon-600);
+    box-shadow: 0 0 0 3px rgb(22 112 122 / 0.18);
+    outline: none;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-lotus-600);
   }
 }
 
-/* Hero: the waves drift and the pearl rises once on load. */
-@keyframes drift {
-  to {
-    transform: translateX(-720px);
+/* ---------- The hero's entrance: once on load, about 1.1 s ---------- */
+
+.enter-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.enter-line > span {
+  display: inline-block;
+}
+
+@keyframes line-rise {
+  from {
+    transform: translateY(110%);
   }
 }
 
-@keyframes rise {
+@keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(3rem);
+    transform: translateY(12px);
   }
 }
 
-@keyframes bob {
-  50% {
-    transform: translateY(-0.6rem);
+@keyframes settle {
+  from {
+    transform: scale(1.05);
   }
 }
 
-.wave-slow {
-  animation: drift 34s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .enter-line > span {
+    animation: line-rise 700ms var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .enter-fade {
+    animation: fade-up 520ms var(--ease-enter) both;
+    animation-delay: calc(380ms + var(--i, 0) * 60ms);
+  }
+
+  .enter-media img {
+    animation: settle 1100ms var(--ease-enter) both;
+  }
 }
 
-.wave-mid {
-  animation: drift 22s linear infinite reverse;
+/* ---------- Moment 1: a statement that lights up as it is read ---------- */
+
+.statement .w {
+  color: rgb(255 255 255 / var(--lit, 1));
+  transition: color 120ms linear;
 }
 
-.wave-fast {
-  animation: drift 16s linear infinite;
+.statement .w-accent {
+  color: rgb(244 166 140 / var(--lit, 1));
 }
 
-.pearl-rise {
-  animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
+/* ---------- Moment 2: photo chapters of the island ---------- */
 
-.pearl-bob {
-  animation: bob 7s ease-in-out 1.2s infinite;
+/* Live only when motion is allowed; otherwise the chapters stand side by side (see PhotoChapters). */
+@media (prefers-reduced-motion: no-preference) {
+  .chapters-track {
+    height: calc((100svh - var(--header-h)) * var(--screens, 3.4));
+  }
+
+  .chapters-stage {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+  }
+
+  .chapter {
+    clip-path: inset(calc(var(--hide, 0) * 100%) 0 0 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .statement .w {
+    color: #fff;
+  }
+
+  .statement .w-accent {
+    color: var(--color-coral-300);
   }
 
   *,
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
   }
 }

@@ -16,7 +16,7 @@ export function Countdown({ target }: { target: string }) {
   const left = now === null ? null : Math.max(0, Math.floor(Date.parse(target) / 1000) - now);
 
   if (left === 0) {
-    return <p className="font-display text-3xl font-extrabold">PEARL 2027 has begun.</p>;
+    return <p className="font-display text-4xl font-semibold">PEARL 2027 has begun.</p>;
   }
 
   const units = [
@@ -28,11 +28,11 @@ export function Countdown({ target }: { target: string }) {
 
   return (
     <div role="timer" aria-label="Time until the conference starts">
-      <dl className="grid grid-cols-4 gap-2 sm:gap-4">
+      <dl className="grid grid-cols-4 divide-x divide-white/15 border-y border-white/15">
         {units.map(([label, size, wrap]) => (
-          <div key={label} className="flex flex-col-reverse rounded-2xl bg-white/10 px-1 py-4 text-center">
-            <dt className="text-sm">{label}</dt>
-            <dd className="font-display text-3xl font-extrabold tabular-nums sm:text-5xl">
+          <div key={label} className="flex flex-col-reverse gap-1 px-3 py-4 first:pl-0 sm:px-5">
+            <dt className="text-sm text-white/70">{label}</dt>
+            <dd className="numeral text-4xl sm:text-6xl">
               {left === null ? "--" : String(Math.floor(left / size) % wrap).padStart(2, "0")}
             </dd>
           </div>

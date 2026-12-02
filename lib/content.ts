@@ -1,3 +1,5 @@
+import type { PhotoKey } from "./photos";
+
 /**
  * All editable event content lives here.
  *
@@ -59,28 +61,29 @@ export const pillars = [
   },
 ] as const;
 
-export const highlights = [
+/** `photo` names a picture in lib/photos.ts; null shows the PEARL emblem instead. */
+export const highlights: { title: string; text: string; photo: PhotoKey | null }[] = [
   {
     title: "Opening ceremony",
     text: "A Sri Lankan welcome with drummers, dancers and the lighting of the traditional oil lamp.",
-    scene: "lamp",
+    photo: "opening",
   },
   {
     title: "Partnership meetings",
     text: "Focused one-to-one and group meetings to plan exchange cooperation.",
-    scene: "lagoon",
+    photo: null,
   },
   {
     title: "Global Village",
     text: "Delegations share food, dress and stories from home.",
-    scene: "village",
+    photo: "village",
   },
   {
     title: "Gala night",
     text: "A closing evening to recognise people and celebrate what you built together.",
-    scene: "night",
+    photo: "gala",
   },
-] as const;
+];
 
 export const places = [
   {

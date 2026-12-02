@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Lato } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { event } from "@/lib/content";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+// Headings: a grotesque with an optical-size axis, set large and tight beside the deco wordmark.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  axes: ["opsz"],
+  axes: ["opsz", "wdth"],
 });
 
-const lato = Lato({
-  variable: "--font-lato",
+// Running text.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     default: `${event.name} Sri Lanka`,
     template: `%s | ${event.name}`,
   },
-  description: `${event.fullName}. A conference organised by ${event.host}.`,
+  description: `${event.fullName}. A regional AIESEC conference organised by ${event.host}.`,
 };
 
 export const viewport: Viewport = {
@@ -31,9 +32,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${bodoni.variable} ${lato.variable} antialiased`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} ${jakarta.variable} antialiased`}
+    >
       <body className="flex min-h-dvh flex-col">
-        <a href="#main" className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">
+        <a
+          href="#main"
+          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+        >
           Skip to content
         </a>
         <SiteHeader />

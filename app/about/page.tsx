@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Arrow } from "@/components/Arrow";
 import { ClosingBand } from "@/components/ClosingBand";
 import { Highlights } from "@/components/Highlights";
 import { PageHero } from "@/components/PageHero";
 import { Pillars } from "@/components/Pillars";
-import { event } from "@/lib/content";
+import { event, hostUrl } from "@/lib/content";
 import dancer from "@/public/art/dancer.webp";
 import logo from "@/public/brand/logo-full.png";
 
@@ -86,6 +87,10 @@ export default function About() {
             <p>
               {event.host} is the national entity welcoming delegates to {event.name}.
             </p>
+            <a href={hostUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Visit {event.host}
+              <Arrow />
+            </a>
           </div>
         </div>
       </section>

@@ -58,6 +58,12 @@ export const social = [
   { label: "X", href: "https://x.com/aieseclk" },
 ] as const;
 
+/** Where this site lives. Link previews are built from it. */
+export const siteUrl = "https://pearl.aiesec.lk";
+
+/** The main AIESEC in Sri Lanka website. */
+export const hostUrl = "https://www.aiesec.lk";
+
 export const devTeamUrl = "https://devteam.aiesec.lk";
 
 export const pillars = [

@@ -34,6 +34,6 @@ The FAQ answers, programme, highlights and delegate guide are in the same file. 
 - `app/globals.css` colour palette, type scale, ornament and motion
 - `public/brand/` logo files
 
-Registration and payment were removed from the site. The earlier test version is in the git history (commit `58f9cf6`).
+Registration and payment were removed from the site. The earlier test version is in the git history (commit `c16ca99`).
 
-Before going live, set `metadataBase` in `app/layout.tsx` to the real domain so link previews resolve.
+The site is hosted on Vercel at https://pearl.aiesec.lk. If the address changes, update `siteUrl` in `lib/content.ts` so link previews resolve.

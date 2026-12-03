@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contacts, devTeamUrl, event, nav, social } from "@/lib/content";
+import { contacts, devTeamUrl, event, hostUrl, nav, social } from "@/lib/content";
 import { type Photo, photos } from "@/lib/photos";
 import mcLions from "@/public/brand/mc-lions.png";
+import { Arrow } from "./Arrow";
 
 type Credited = Photo & { credit: NonNullable<Photo["credit"]> };
 const credited = Object.values(photos as Record<string, Photo>).filter((p): p is Credited => p.credit !== null);
@@ -26,6 +27,10 @@ export function SiteFooter() {
               {event.name} is the international AIESEC conference in Sri Lanka, brought to you by {event.host}. AIESEC is
               a global, youth-run organisation that develops leadership in young people through cross-cultural exchange.
             </p>
+            <a href={hostUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light mt-6">
+              Visit {event.host}
+              <Arrow />
+            </a>
             <ul className="mt-6 flex gap-3">
               {social.map((s) => (
                 <li key={s.href}>

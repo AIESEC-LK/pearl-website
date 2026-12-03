@@ -18,7 +18,7 @@ const icons: Record<(typeof social)[number]["label"], string> = {
 
 export function SiteFooter() {
   return (
-    <footer data-behind-gate className="on-dark bg-ocean-950 text-white">
+    <footer className="on-dark bg-ocean-950 text-white">
       <div className="shell pt-16 pb-8 sm:pt-20">
         <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1.3fr] lg:gap-16">
           <div className="md:col-span-2 lg:col-span-1">

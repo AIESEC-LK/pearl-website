@@ -27,9 +27,9 @@ The FAQ answers, programme, highlights and delegate guide are in the same file. 
 ## Where things are
 
 - `app/` pages: home, about, agenda, delegate guide, FAQs and contact
-- `components/EnterGate.tsx` the welcome screen, shown once per visit
-- `components/IntroScene.tsx` the opening scene. Its movement is in `app/globals.css`
-- `public/art/` the illustrations (AI-generated for this site)
+- `components/Journey.tsx` the words of the opening 3D scene; `lib/journey3d.ts` the scene itself (three.js). If you change the height of a text block, adjust `STOPS` to match
+- `public/3d/` data for that scene: world map points, the coast of Sri Lanka, and the logo cut into 3D pieces. The emblem lines up with the wordmark as in `logo-full.png`
+- `public/art/` illustrations: the dancer, drummer, train and landscape are AI-generated, the flower and shell are 3D renders
 - `lib/photos.ts` every photograph, its alt text and its licence credit (shown in the footer). They are licensed stand-ins from Wikimedia Commons: replace them with AIESEC in Sri Lanka's own photographs when available
 - `app/globals.css` colour palette, type scale, ornament and motion
 - `public/brand/` logo files

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { contacts, event } from "@/lib/content";
-import tusker from "@/public/art/tusker.webp";
+import oyster from "@/public/art/oyster.webp";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,7 +16,7 @@ export default function Contact() {
         accent="our team"
         local={{ si: "අප අමතන්න", ta: "தொடர்பு கொள்ள" }}
         intro="Questions about the conference, your delegation or your trip to Sri Lanka? Email us and we will help."
-        art={{ src: tusker, alt: "A perahera tusker in crimson and gold ceremonial dress" }}
+        art={{ src: oyster, alt: "An open shell holding a pearl" }}
       />
       <section aria-labelledby="people-title" className="section bg-shell">
         <div className="shell">

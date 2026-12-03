@@ -6,7 +6,7 @@ import { Highlights } from "@/components/Highlights";
 import { PageHero } from "@/components/PageHero";
 import { Pillars } from "@/components/Pillars";
 import { event, hostUrl } from "@/lib/content";
-import dancer from "@/public/art/dancer.webp";
+import flower from "@/public/art/flower.webp";
 import logo from "@/public/brand/logo-full.png";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function About() {
         accent="Pearl"
         local={{ si: "අප ගැන", ta: "எங்களைப் பற்றி" }}
         intro={`${event.name} is the international AIESEC conference in Sri Lanka: ${event.fullName}, hosted by ${event.host}.`}
-        art={{ src: dancer, alt: "A Kandyan ves dancer leaping in silver headdress and white pleated cloth" }}
+        art={{ src: flower, alt: "A pearl resting in an open water lily" }}
       />
 
       <section aria-labelledby="name-title" className="section">

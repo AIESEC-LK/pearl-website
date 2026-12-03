@@ -33,7 +33,6 @@ export function SiteHeader() {
   return (
     // No backdrop-filter here: it would trap the fixed mobile menu inside the header.
     <header
-      data-behind-gate
       data-open={open ? "" : undefined}
       className="site-header sticky top-0 z-50 h-(--header-h) border-b border-ocean-900/10"
     >

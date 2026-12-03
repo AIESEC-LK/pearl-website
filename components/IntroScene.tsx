@@ -43,7 +43,7 @@ export function IntroScene() {
       <div className="scene-stage">
         <div className="scene-sun sun" />
         <div className="absolute inset-0">
-          <Image src={land} alt="Sigiriya rock rising above a lake at sunset" fill preload sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" className="scene-land object-cover object-bottom" />
+          <Image src={land} alt="Sigiriya rock rising above a lake at sunset" fill preload sizes="(max-width: 767px) 75vh, (max-aspect-ratio: 16/9) 178vh, 100vw" className="scene-land object-cover object-bottom" />
         </div>
 
         <div className="scene-host absolute inset-x-0 top-[30%] px-6 text-center">

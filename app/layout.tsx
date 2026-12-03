@@ -3,23 +3,25 @@ import { Stick_No_Bills, Yaldevi } from "next/font/google";
 import { Petals } from "@/components/Petals";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { event } from "@/lib/content";
+import { event, siteUrl } from "@/lib/content";
 import "./globals.css";
 
 // Both typefaces come from Sri Lanka's Mooniak and cover Sinhala as well as Latin.
+// `subsets` only picks what is preloaded: the Sinhala files still load on pages that use them.
 // Headings: modelled on the island's hand-stencilled "Stick No Bills" wall notices.
 const display = Stick_No_Bills({
   variable: "--font-stick",
-  subsets: ["latin", "sinhala"],
+  subsets: ["latin"],
 });
 
 // Running text.
 const text = Yaldevi({
   variable: "--font-yaldevi",
-  subsets: ["latin", "sinhala"],
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${event.name} Sri Lanka`,
     template: `%s | ${event.name}`,

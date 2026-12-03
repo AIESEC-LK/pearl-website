@@ -36,4 +36,4 @@ The FAQ answers, programme, highlights and delegate guide are in the same file. 
 
 Registration and payment were removed from the site. The earlier test version is in the git history (commit `c16ca99`).
 
-The site is hosted on Vercel at https://pearl.aiesec.lk. If the address changes, update `siteUrl` in `lib/content.ts` so link previews resolve.
+The site is hosted on Vercel at https://pearl.aiesec.lk. Every push to `master` goes live automatically; other branches get a preview link. If the address changes, update `siteUrl` in `lib/content.ts` so link previews resolve.

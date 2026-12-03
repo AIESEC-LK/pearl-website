@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ClosingBand } from "@/components/ClosingBand";
 import { PageHero } from "@/components/PageHero";
 import { event, faqs } from "@/lib/content";
-import mask from "@/public/art/mask.webp";
+import peacock from "@/public/art/peacock.webp";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -17,7 +17,7 @@ export default function Faq() {
         accent="answered"
         local={{ si: "ප්‍රශ්න සහ පිළිතුරු", ta: "கேள்விகளும் பதில்களும்" }}
         intro="Quick answers for delegates. We will add more as details are confirmed."
-        art={{ src: mask, alt: "A painted festival mask from Ambalangoda with a crown of feathers" }}
+        art={{ src: peacock, alt: "A peacock with its tail fully open" }}
       />
       {/* Every answer stays open, so the page can be scanned and searched in one go. */}
       <div className="section bg-shell">

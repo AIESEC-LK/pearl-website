@@ -29,7 +29,7 @@ The FAQ answers, programme, highlights and delegate guide are in the same file. 
 - `app/` pages: home, about, agenda, delegate guide, FAQs, contact and register
 - `components/Journey.tsx` the words of the opening 3D scene; `lib/journey3d.ts` the scene itself (three.js). If you change the height of a text block, adjust `STOPS` to match
 - `public/3d/` data for that scene: world map points, the coast of Sri Lanka, and the logo cut into 3D pieces. The emblem lines up with the wordmark as in `logo-full.png`
-- `public/art/` illustrations: the dancer, drummer, welcome figure, elephant, train and landscape are AI-generated; the mask was drawn in code; the flower and the `moment-*` scenes are 3D renders
+- `public/art/` illustrations: the dancer, drummer, welcome figure, elephant, train and landscape are AI-generated; the peacock was drawn in code; the flower and the `moment-*` scenes are 3D renders
 - `lib/photos.ts` every photograph, its alt text and its licence credit (shown in the footer). They are licensed stand-ins from Wikimedia Commons: replace them with AIESEC in Sri Lanka's own photographs when available
 - `app/globals.css` colour palette, type scale, ornament and motion
 - `public/brand/` logo files

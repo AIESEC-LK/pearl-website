@@ -70,7 +70,7 @@ export const photos = {
     alt: "Dancers in blue costumes turning mid-step during a Kandyan dance performance",
     credit: commons("Philip Nalangan", "CC BY-SA 4.0", "Kandyan Kandy Dance 1.jpg"),
   },
-  gala: {
+  evening: {
     src: galaSunset,
     alt: "Sunset over the sea at Galle Face, Colombo",
     credit: commons("Mayooresan", "CC BY-SA 3.0", "Sunset at Galle Face Colombo.JPG"),

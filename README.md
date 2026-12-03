@@ -20,7 +20,7 @@ All event text lives in [`lib/content.ts`](lib/content.ts).
 | `dateLabel`, `venue` | Replace "to be announced" on the home page and in the closing section |
 | `contacts`, `social` | The people on the Contact page, and the links in the footer |
 | `registerUrl` | Where the Register buttons go. While it is `null`, they lead to a "Registration opens soon" notice |
-| `agendaIsDraft` | Set to `false` to remove the draft notice |
+| `agendaIsDraft` | While `true`, the Agenda page only says "coming soon". Set to `false` to show the programme |
 
 The FAQ answers, programme, highlights and delegate guide are in the same file. Update the FAQ when dates, venue and fees are confirmed, as those answers are plain text.
 

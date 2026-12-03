@@ -9,15 +9,33 @@ export const metadata: Metadata = {
   description: `The ${event.name} conference programme, day by day.`,
 };
 
+const local = { si: "න්‍යාය පත්‍රය", ta: "நிகழ்ச்சி நிரல்" };
+const art = { src: drummer, alt: "A Kandyan drummer playing the geta beraya" };
+
 export default function Agenda() {
+  if (event.agendaIsDraft) {
+    return (
+      <>
+        <PageHero
+          title="Agenda"
+          accent="coming soon"
+          local={local}
+          intro="We are still finalising the programme. You will find it here as soon as it is ready."
+          art={art}
+        />
+        <ClosingBand />
+      </>
+    );
+  }
+
   return (
     <>
       <PageHero
         title="The"
         accent="agenda"
-        local={{ si: "න්‍යාය පත්‍රය", ta: "நிகழ்ச்சி நிரல்" }}
-        intro="From arrival to the closing gala, one day at a time."
-        art={{ src: drummer, alt: "A Kandyan drummer playing the geta beraya" }}
+        local={local}
+        intro="From arrival to the closing night, one day at a time."
+        art={art}
       >
         <nav aria-label="Jump to a day">
           <ul className="flex flex-wrap gap-2">
@@ -33,15 +51,6 @@ export default function Agenda() {
       </PageHero>
 
       <div className="shell section">
-        {event.agendaIsDraft && (
-          <p role="note" className="mb-16 flex max-w-3xl gap-4 border-l-2 border-saffron-300 pl-5 text-lg text-ink-soft">
-            <span>
-              <strong className="text-ink">This is a draft programme.</strong> Sessions, their order and the number of
-              days may change. Times will be added once confirmed.
-            </span>
-          </p>
-        )}
-
         <div className="border-t border-ocean-900/15">
           {agenda.map((d, i) => (
             <section

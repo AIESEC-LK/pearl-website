@@ -22,7 +22,7 @@ export const event = {
   /** Address of the sign-up form. While this is null, the Register buttons lead to an "opens soon" notice. */
   registerUrl: null as string | null,
 
-  /** Set to false once the programme on the Agenda page is final. */
+  /** While true, the Agenda page says "coming soon". Set to false once the programme is final, to show it. */
   agendaIsDraft: true,
 };
 
@@ -42,12 +42,14 @@ export const contacts = [
     role: "Member Committee President",
     team: "AIESEC in Sri Lanka",
     email: "dinuka.avinash@aiesec.net",
+    telegram: "dinuka_avi",
   },
   {
     name: "Ijas Ahmed",
     role: "Core Committee President",
     team: "PEARL 2027 Conference",
     email: "ijasahamed@aiesec.net",
+    telegram: "Ijas_Ahamed_1",
   },
 ];
 
@@ -108,9 +110,9 @@ export const highlights: { title: string; text: string; photo: PhotoKey | null }
     photo: "village",
   },
   {
-    title: "Gala night",
-    text: "A closing evening to recognise people and celebrate what you built together.",
-    photo: "gala",
+    title: "Sri Lankan night",
+    text: "An evening of Sri Lankan music, dance and food.",
+    photo: "evening",
   },
 ];
 
@@ -171,7 +173,7 @@ export const agenda = [
     sessions: [
       { title: "Leadership spaces", note: "Work on the challenges the region shares." },
       { title: "Commitments", note: "Confirm targets, owners and follow-up dates." },
-      { title: "Gala night and closing", note: "Recognition, celebration and farewell." },
+      { title: "Sri Lankan night and closing", note: "Recognition, celebration and farewell." },
     ],
   },
 ];

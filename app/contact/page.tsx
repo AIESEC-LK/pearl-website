@@ -15,7 +15,7 @@ export default function Contact() {
         title="Talk to"
         accent="our team"
         local={{ si: "අප අමතන්න", ta: "தொடர்பு கொள்ள" }}
-        intro="Questions about the conference, your delegation or your trip to Sri Lanka? Email us and we will help."
+        intro="Questions about the conference, your delegation or your trip to Sri Lanka? Email or message us and we will help."
         art={{ src: oyster, alt: "An open shell holding a pearl" }}
       />
       <section aria-labelledby="people-title" className="section bg-shell">
@@ -29,9 +29,12 @@ export default function Contact() {
                 <h3 className="text-4xl font-bold text-ocean-950 sm:text-5xl">{c.name}</h3>
                 <p className="mt-4 text-lg font-semibold text-lotus-600">{c.role}</p>
                 <p className="text-lg text-ink-soft">{c.team}</p>
-                <p className="mt-8">
+                <p className="mt-8 flex flex-wrap gap-3">
                   <a href={`mailto:${c.email}`} className="btn btn-primary max-w-full break-all">
                     {c.email}
+                  </a>
+                  <a href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                    Telegram: @{c.telegram}
                   </a>
                 </p>
               </li>

@@ -75,6 +75,12 @@ export function SiteFooter() {
                   <a href={`mailto:${c.email}`} className="link mt-1 inline-block text-white/85 hover:text-white">
                     {c.email}
                   </a>
+                  <p className="mt-1.5 text-white/70">
+                    Telegram:{" "}
+                    <a href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" className="link text-white/85 hover:text-white">
+                      @{c.telegram}
+                    </a>
+                  </p>
                 </li>
               ))}
             </ul>

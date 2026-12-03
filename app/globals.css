@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* The opening scene puts its subject beside the words on a wide screen, above them on a tall one (see lib/journey3d.ts). */
+@custom-variant wide (@media (min-aspect-ratio: 9/10));
+
+/* Too short for the pinned photo chapters (a phone on its side), or motion is not wanted. */
+@custom-variant unpinned {
+  @media (prefers-reduced-motion: reduce), (max-height: 29.99rem) {
+    @slot;
+  }
+}
+
 /*
  * PEARL 2027 design system.
  * Colours come from the logo: ocean navy waves, lagoon teal leaf, lotus petals, the coral "2027"
@@ -43,6 +53,20 @@
   :root {
     --header-h: 4.5rem;
     --gutter: 1.25rem;
+    /* The gutter, or the notch of a phone on its side when that is wider */
+    --edge: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  .btn {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   @media (min-width: 640px) {
@@ -59,6 +83,7 @@
 
   html {
     scroll-padding-top: var(--header-h);
+    -webkit-tap-highlight-color: transparent;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -106,7 +131,7 @@
 @layer components {
   /* The one content width: equal edges left and right on every section. */
   .shell {
-    width: min(100% - var(--gutter) * 2, 84rem);
+    width: min(100% - var(--edge) * 2, 84rem);
     margin-inline: auto;
   }
 
@@ -214,8 +239,10 @@
     color: #fff;
   }
 
-  .btn-primary:hover {
-    background: var(--color-lotus-700);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background: var(--color-lotus-700);
+    }
   }
 
   .btn-outline {
@@ -223,9 +250,11 @@
     color: var(--color-ocean-900);
   }
 
-  .btn-outline:hover {
-    border-color: var(--color-ocean-900);
-    background: rgb(8 47 69 / 0.05);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-outline:hover {
+      border-color: var(--color-ocean-900);
+      background: rgb(8 47 69 / 0.05);
+    }
   }
 
   .btn-light {
@@ -233,18 +262,22 @@
     color: #fff;
   }
 
-  .btn-light:hover {
-    border-color: #fff;
-    background: rgb(255 255 255 / 0.1);
+  @media (hover: hover) and (pointer: fine) {
+    .btn-light:hover {
+      border-color: #fff;
+      background: rgb(255 255 255 / 0.1);
+    }
   }
 
   .btn .arrow {
     transition: transform 150ms var(--ease-ui);
   }
 
-  .btn:hover .arrow,
-  .link:hover .arrow {
-    transform: translateX(3px);
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .arrow,
+    .link:hover .arrow {
+      transform: translateX(3px);
+    }
   }
 
   /* Links: a faint hairline at rest, an ink line draws left to right on hover. */
@@ -256,10 +289,12 @@
     transition: background-size 150ms var(--ease-ui);
   }
 
-  .link:hover {
-    background-size:
-      100% 1px,
-      100% 1px;
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      background-size:
+        100% 1px,
+        100% 1px;
+    }
   }
 
   .nav-link {
@@ -278,9 +313,11 @@
     transition: transform 150ms var(--ease-ui);
   }
 
-  .nav-link:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
   }
 
   .nav-link[aria-current="page"]::after {
@@ -371,7 +408,7 @@
 /* ---------- Moment 2: photo chapters of the island ---------- */
 
 /* Live only when motion is allowed; otherwise the chapters stand side by side (see PhotoChapters). */
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
   .chapters-track {
     height: calc((100svh - var(--header-h)) * var(--screens, 3.4));
   }
@@ -466,13 +503,29 @@ body:has(.scene:not([data-past])) .site-header:not([data-open]) {
 /* ---------- The opening scene: words scrolling over the 3D journey ---------- */
 
 .scene {
+  /* The tallest the screen gets, so no gap opens below when a phone hides its address bar */
+  --stage-h: 100lvh;
   margin-top: calc(var(--header-h) * -1);
+  background: #04202f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    --stage-h: 100svh;
+  }
+}
+
+/* A phone on its side has room for about three lines */
+@media (max-height: 29.99rem) {
+  .scene-words .h-section {
+    font-size: 2.25rem;
+  }
 }
 
 .scene-stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: var(--stage-h);
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 110%, #1b4a5c, #04202f 45%, #020b14);
 }
@@ -480,7 +533,7 @@ body:has(.scene:not([data-past])) .site-header:not([data-open]) {
 .scene-step {
   position: relative;
   display: flex;
-  width: min(100% - var(--gutter) * 2, 84rem);
+  width: min(100% - var(--edge) * 2, 84rem);
   margin-inline: auto;
   flex-direction: column;
 }
@@ -640,6 +693,13 @@ body:has(.scene:not([data-past])) .petals {
   left: var(--x);
   width: var(--s);
   opacity: 0;
+}
+
+/* Fewer on a phone, where they pass over the text more often */
+@media (max-width: 639px) {
+  .petal:nth-child(n + 5) {
+    display: none;
+  }
 }
 
 @keyframes drift {

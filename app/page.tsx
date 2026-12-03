@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
@@ -13,6 +14,11 @@ import { event } from "@/lib/content";
 import dancer from "@/public/art/dancer.webp";
 import wordmark from "@/public/brand/wordmark-light.png";
 
+/** The page opens on the night sky, so the phone's bars match it. */
+export const viewport: Viewport = {
+  themeColor: "#04202f",
+};
+
 export default function Home() {
   return (
     <>
@@ -21,7 +27,7 @@ export default function Home() {
         <div className="scene-step h-[170svh] items-center justify-end pb-[5svh] text-center motion-reduce:h-svh">
           <div aria-hidden="true" className="scene-shade" />
           <h1 id="hero-title" data-words>
-            <Image src={wordmark} alt={`${event.name} Sri Lanka`} sizes="(min-width: 800px) 44rem, 86vw" data-wordmark className="h-auto w-[min(86vw,84svh,44rem)]" />
+            <Image src={wordmark} alt={`${event.name} Sri Lanka`} sizes="(min-width: 800px) 44rem, 86vw" data-wordmark className="h-auto w-[min(86vw,84svh,44rem)] [@media(max-height:29.99rem)]:w-[56svh]" />
           </h1>
           <p data-words className="lead mt-5 font-semibold">The international AIESEC conference in Sri Lanka</p>
           <p data-words className="mt-1 text-white/85">
@@ -29,7 +35,7 @@ export default function Home() {
               ? `${event.dateLabel ?? "Dates to be announced"}, ${event.venue ?? "venue to be announced"}`
               : "Dates and venue will be announced soon"}
           </p>
-          <div data-words className="mt-6 flex flex-wrap justify-center gap-3">
+          <div data-words className="mt-6 mx-auto flex w-full max-w-72 flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
             <RegisterButton className="btn btn-primary btn-lg px-10" />
             <Link href="/agenda" className="btn btn-light btn-lg bg-ocean-950/40">
               See the agenda

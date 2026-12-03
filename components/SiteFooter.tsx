@@ -19,7 +19,7 @@ const icons: Record<(typeof social)[number]["label"], string> = {
 export function SiteFooter() {
   return (
     <footer className="on-dark bg-ocean-950 text-white">
-      <div className="shell pt-16 pb-8 sm:pt-20">
+      <div className="shell pt-16 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:pt-20">
         <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-[1.6fr_0.8fr_1.3fr] lg:gap-16">
           <div className="md:col-span-2 lg:col-span-1">
             <Image src={mcLions} alt="MC Lions 26.27, AIESEC in Sri Lanka" unoptimized className="h-auto w-[10.5rem]" />
@@ -72,13 +72,13 @@ export function SiteFooter() {
                   <p className="text-sm text-white/70">
                     {c.role}, {c.team}
                   </p>
-                  <a href={`mailto:${c.email}`} className="link mt-1 inline-block text-white/85 hover:text-white">
-                    {c.email}
+                  <a href={`mailto:${c.email}`} className="flex min-h-11 w-fit items-center text-white/85 hover:text-white">
+                    <span className="link">{c.email}</span>
                   </a>
-                  <p className="mt-1.5 text-white/70">
-                    Telegram:{" "}
-                    <a href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" className="link text-white/85 hover:text-white">
-                      @{c.telegram}
+                  <p className="flex items-center gap-1.5 text-white/70">
+                    Telegram:
+                    <a href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center text-white/85 hover:text-white">
+                      <span className="link">@{c.telegram}</span>
                     </a>
                   </p>
                 </li>
@@ -96,7 +96,7 @@ export function SiteFooter() {
         </p>
 
         <details className="mx-auto mt-5 max-w-4xl text-center text-sm text-white/60">
-          <summary className="inline-block cursor-pointer py-2 hover:text-white">Photo credits</summary>
+          <summary className="inline-block cursor-pointer py-3 hover:text-white">Photo credits</summary>
           <p className="mt-2 leading-relaxed">
             Photographs from Wikimedia Commons by{" "}
             {credited.map((p, i) => (

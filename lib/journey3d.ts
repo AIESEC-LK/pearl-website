@@ -140,7 +140,7 @@ export async function createJourney(canvas: HTMLCanvasElement, options: { still:
   renderer.toneMappingExposure = 0.92;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 140);
-  const phone = window.matchMedia("(max-width: 767px)").matches;
+  const phone = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
 
   const load = async (name: string) => {
     const response = await fetch(`/3d/${name}.bin`);
@@ -492,7 +492,7 @@ export async function createJourney(canvas: HTMLCanvasElement, options: { still:
   scene.add(motes);
 
   // ---------- Finish: glow and tone ----------
-  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+  const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 2 : 4 });
   const composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.16, 0.6, 0.95);
@@ -507,12 +507,13 @@ export async function createJourney(canvas: HTMLCanvasElement, options: { still:
     stop, pivot, from: new THREE.Vector3(...from).normalize(), far, x, y,
   });
   let shots: Shot[] = [];
+  let detail = 1;
   let logoSpot: { x: number; y: number; radius: number } | undefined;
   const resize = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
-    const ratio = Math.min(window.devicePixelRatio, phone ? 1.75 : 2);
+    const ratio = Math.max(Math.min(1, window.devicePixelRatio), Math.min(window.devicePixelRatio, phone ? 1.75 : 2) * detail);
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     composer.setPixelRatio(ratio);
@@ -619,7 +620,22 @@ export async function createJourney(canvas: HTMLCanvasElement, options: { still:
   let frame = 0;
   let active = true;
   let last = performance.now();
+  // Draws fewer pixels when the device cannot keep up, so scrolling stays smooth on a modest phone
+  let watched = 0;
+  let spent = 0;
+  const keepUp = (ms: number) => {
+    if (ms > 250) return; // a pause, not a slow frame
+    watched++;
+    if (watched > 20) spent += ms; // the first frames also prepare the scene
+    if (watched < 60) return;
+    if (spent / 40 > 24 && detail > 0.65) {
+      detail *= 0.8;
+      resize();
+    }
+    watched = spent = 0;
+  };
   const loop = (now: number) => {
+    keepUp(now - last);
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     time += dt;

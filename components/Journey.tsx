@@ -35,9 +35,10 @@ export function Journey({ children }: { children: React.ReactNode }) {
       const rect = el.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       engine?.setProgress(total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1);
-      // Words fade out before they reach the menu
+      // Words fade out before they reach the menu; later on a phone held sideways, where they start closer to it
+      const edge = Math.min(60, window.innerHeight * 0.06);
       for (const words of el.querySelectorAll<HTMLElement>("[data-words]"))
-        words.style.opacity = String(Math.min(1, Math.max(0, (words.getBoundingClientRect().top - 60) / 50)));
+        words.style.opacity = String(Math.min(1, Math.max(0, (words.getBoundingClientRect().top - edge) / 50)));
       // Tells the header when it has left the scene and needs a solid ground.
       el.toggleAttribute("data-past", rect.bottom <= 73);
     };
@@ -89,8 +90,8 @@ export function Journey({ children }: { children: React.ReactNode }) {
         <canvas ref={canvas} className={`block size-full transition-opacity duration-1000 ${ready ? "" : "opacity-0"}`} />
       </div>
 
-      <div className="scene-words relative isolate -mt-[100svh]">
-        <div className="scene-step h-svh justify-end pb-24 motion-reduce:hidden lg:justify-center lg:pb-0">
+      <div className="scene-words relative isolate -mt-(--stage-h)">
+        <div className="scene-step h-svh justify-end pb-24 motion-reduce:hidden wide:justify-center wide:pb-0">
           <div data-words>
             <Greeting />
             <p className="lead mt-5 max-w-md">However you say hello, you are welcome here.</p>
@@ -98,15 +99,15 @@ export function Journey({ children }: { children: React.ReactNode }) {
           <p className="absolute bottom-8 left-1/2 -translate-x-1/2 font-display text-lg tracking-[0.22em] whitespace-nowrap uppercase">Scroll to travel</p>
         </div>
 
-        <div className="scene-step h-[120svh] justify-end pb-[25svh] motion-reduce:hidden lg:items-end lg:justify-center lg:pb-0">
-          <div data-words className="lg:w-[42%]">
+        <div className="scene-step h-[120svh] justify-end pb-[25svh] motion-reduce:hidden wide:items-end wide:justify-center wide:pb-0">
+          <div data-words className="wide:w-[42%]">
             <p className="h-section">From every corner of the world</p>
             <p className="lead mt-5 max-w-md">AIESEC leaders set out from their own shores, each with a story to share.</p>
           </div>
         </div>
 
-        <div className="scene-step h-[140svh] justify-end pb-[30svh] motion-reduce:hidden lg:items-end lg:justify-center lg:pb-0">
-          <div data-words className="lg:w-[42%]">
+        <div className="scene-step h-[140svh] justify-end pb-[30svh] motion-reduce:hidden wide:items-end wide:justify-center wide:pb-0">
+          <div data-words className="wide:w-[42%]">
             <p className="h-section">
               To one <span className="text-saffron-300">island</span>
             </p>
@@ -114,8 +115,8 @@ export function Journey({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <div className="scene-step h-[140svh] justify-end pb-[30svh] motion-reduce:hidden lg:items-end lg:justify-center lg:pb-0">
-          <div data-words className="lg:w-[42%]">
+        <div className="scene-step h-[140svh] justify-end pb-[30svh] motion-reduce:hidden wide:items-end wide:justify-center wide:pb-0">
+          <div data-words className="wide:w-[42%]">
             <p className="h-section">
               The pearl of the <span className="text-saffron-300">Indian Ocean</span>
             </p>

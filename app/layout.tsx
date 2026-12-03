@@ -30,7 +30,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#082f45",
+  themeColor: "#fbf6ec",
+  // Fills the screen around a notch; --edge in globals.css keeps the content clear of it.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

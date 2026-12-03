@@ -28,7 +28,7 @@ export function ClosingBand() {
             <Countdown target={event.startDate} />
           </div>
         )}
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
+        <div className="mt-9 mx-auto flex w-full max-w-72 flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
           <RegisterButton className="btn btn-primary btn-lg px-10" />
           <Link href="/contact" className="btn btn-light btn-lg bg-ocean-950/50">
             Contact the team

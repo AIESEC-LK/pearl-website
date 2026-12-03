@@ -36,11 +36,11 @@ export function SiteHeader() {
       data-open={open ? "" : undefined}
       className="site-header sticky top-0 z-50 h-(--header-h) border-b border-ocean-900/10"
     >
-      <div className="shell flex h-full items-center justify-between gap-6">
-        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2.5" onClick={close} aria-label={`${event.name} home`}>
-          <Image src={emblem} alt="" sizes="72px" className="h-9 w-auto" loading="eager" />
-          <Image src={wordmark} alt="" sizes="140px" className="mark-dark h-[1.125rem] w-auto" loading="eager" />
-          <Image src={wordmarkLight} alt="" sizes="140px" className="mark-light h-[1.125rem] w-auto" loading="eager" />
+      <div className="shell flex h-full items-center justify-between gap-3 sm:gap-6">
+        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5" onClick={close} aria-label={`${event.name} home`}>
+          <Image src={emblem} alt="" sizes="72px" className="h-8 w-auto sm:h-9" loading="eager" />
+          <Image src={wordmark} alt="" sizes="140px" className="mark-dark h-4 sm:h-[1.125rem] w-auto" loading="eager" />
+          <Image src={wordmarkLight} alt="" sizes="140px" className="mark-light h-4 sm:h-[1.125rem] w-auto" loading="eager" />
         </Link>
 
         <nav aria-label="Main" className="ml-auto hidden lg:block">
@@ -59,7 +59,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <RegisterButton className="btn btn-primary ml-auto hidden min-h-11 sm:inline-flex lg:ml-0" onClick={close} />
+        <RegisterButton className="btn btn-primary ml-auto hidden min-h-11 px-4 min-[360px]:inline-flex sm:px-6 lg:ml-0" onClick={close} />
         <button
           type="button"
           className="-mr-2 grid size-12 cursor-pointer place-items-center rounded-full lg:hidden"
@@ -78,9 +78,9 @@ export function SiteHeader() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!open}
-        className="fixed inset-x-0 top-(--header-h) bottom-0 overflow-y-auto bg-pearl lg:hidden"
+        className="fixed inset-x-0 top-(--header-h) bottom-0 overflow-y-auto overscroll-contain bg-pearl lg:hidden"
       >
-        <ul className="shell pt-4 pb-10">
+        <ul className="shell pt-4 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))]">
           {nav.map((item) => (
             <li key={item.href}>
               <Link

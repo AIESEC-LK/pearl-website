@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Journey as Engine } from "@/lib/journey3d";
 import { Greeting } from "./Greeting";
 
@@ -12,6 +12,15 @@ export function Journey({ children }: { children: React.ReactNode }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
+
+  // Next.js keeps this page in the document, hidden, after you leave it. Marking the scene as past
+  // stops the header on the next page from staying clear with white text.
+  useLayoutEffect(() => {
+    const el = section.current;
+    if (!el) return;
+    el.toggleAttribute("data-past", el.getBoundingClientRect().bottom <= 73);
+    return () => el.setAttribute("data-past", "");
+  }, []);
 
   useEffect(() => {
     const el = section.current;

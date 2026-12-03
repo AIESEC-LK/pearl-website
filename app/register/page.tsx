@@ -20,15 +20,17 @@ export default function Register() {
           <h1 id="page-title" className="h-hero text-ocean-950">
             Join us in <span className="text-lotus-600">Sri Lanka</span>
           </h1>
-          <p className="lead mt-6 max-w-md text-ink-soft">
-            Registration is for active AIESEC members. Sign in with your AIESEC account to fill in the form.
+          <p className="mt-6 text-lg text-ink-soft">
+            <span className="block">Registration is for active AIESEC members.</span>
+            <span className="block">Sign in with your AIESEC account to fill in the form.</span>
           </p>
           <a href={event.registerUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg mt-7">
             Open the form in a new tab
             <Arrow />
           </a>
-          <p className="mt-4 max-w-md text-ink-soft">
-            Does it say &ldquo;You need access&rdquo;? Open the form in a new tab and switch to your AIESEC account there.
+          <p className="mt-4 text-ink-soft">
+            <span className="block">Does it say &ldquo;You need access&rdquo;?</span>
+            <span className="block">Open the form in a new tab and switch to your AIESEC account there.</span>
           </p>
           <div className="relative mt-10 hidden aspect-square max-w-sm lg:block">
             <div className="sun absolute inset-[9%]" />

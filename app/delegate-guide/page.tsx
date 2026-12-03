@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Arrow } from "@/components/Arrow";
+import { ClosingBand } from "@/components/ClosingBand";
 import { IslandExplorer } from "@/components/IslandExplorer";
 import { PageHero } from "@/components/PageHero";
-import { RegisterSection } from "@/components/RegisterSection";
 import { event, guide, travelFacts } from "@/lib/content";
-import { photos } from "@/lib/photos";
+import train from "@/public/art/train.webp";
 
 export const metadata: Metadata = {
-  title: "Delegate guide",
+  title: "Delegate Guide",
   description: "Visas, weather, customs and travel basics for visiting Sri Lanka.",
 };
 
@@ -15,10 +15,11 @@ export default function DelegateGuide() {
   return (
     <>
       <PageHero
-        title="Delegate guide"
+        title="Delegate"
+        accent="guide"
+        local={{ si: "මාර්ගෝපදේශය", ta: "வழிகாட்டி" }}
         intro="What to sort out before you fly to Sri Lanka, and what to expect when you land."
-        photo={photos.guide}
-        focus="50% 55%"
+        art={{ src: train, alt: "A blue train crossing the Nine Arch Bridge near Ella" }}
       />
 
       <section aria-labelledby="basics-title" className="section">
@@ -86,7 +87,7 @@ export default function DelegateGuide() {
         </div>
       </section>
 
-      <RegisterSection />
+      <ClosingBand />
     </>
   );
 }

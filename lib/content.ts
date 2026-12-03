@@ -4,7 +4,7 @@ import type { PhotoKey } from "./photos";
  * All editable event content lives here.
  *
  * Anything set to `null` shows on the site as "to be announced".
- * Fill it in and every page updates, including the countdown and Register buttons.
+ * Fill it in and every page updates, including the countdown.
  */
 
 export const event = {
@@ -18,12 +18,9 @@ export const event = {
   dateLabel: null as string | null,
   /** e.g. "Bentota, Sri Lanka" */
   venue: null as string | null,
-  /** Delegate fee in cents. SAMPLE FIGURE: replace it before taking real payments. */
-  fee: { amountCents: 10000, currency: "USD" },
-  /** e.g. "pearl@example.org" */
-  contactEmail: null as string | null,
 
-  social: [] as { label: string; href: string }[],
+  /** Address of the sign-up form. While this is null, the Register buttons lead to an "opens soon" notice. */
+  registerUrl: null as string | null,
 
   /** Set to false once the programme on the Agenda page is final. */
   agendaIsDraft: true,
@@ -33,9 +30,35 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/agenda", label: "Agenda" },
-  { href: "/delegate-guide", label: "Delegate guide" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/delegate-guide", label: "Delegate Guide" },
+  { href: "/faq", label: "FAQs" },
+  { href: "/contact", label: "Contact" },
 ];
+
+/** Shown on the Contact page and in the footer. */
+export const contacts = [
+  {
+    name: "Dinuka Avinash",
+    role: "Member Committee President",
+    team: "AIESEC in Sri Lanka",
+    email: "dinuka.avinash@aiesec.net",
+  },
+  {
+    name: "Ijas Ahmed",
+    role: "Core Committee President",
+    team: "PEARL 2027 Conference",
+    email: "ijasahamed@aiesec.net",
+  },
+];
+
+export const social = [
+  { label: "Facebook", href: "https://www.facebook.com/aiesec.lk" },
+  { label: "Instagram", href: "https://www.instagram.com/aiesecinsrilanka" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/aieseclk/" },
+  { label: "X", href: "https://x.com/aieseclk" },
+] as const;
+
+export const devTeamUrl = "https://devteam.aiesec.lk";
 
 export const pillars = [
   {
@@ -176,7 +199,7 @@ export const guide = [
   {
     title: "Local customs",
     items: [
-      "At temples, cover shoulders and knees, and take off shoes and hats.",
+      "At temples, kovils, mosques and churches, cover shoulders and knees, and follow the signs about shoes and hats.",
       "Never pose for photos with your back to a Buddha statue.",
       "Ask before photographing people, and use your right hand to give or receive things.",
     ],
@@ -198,7 +221,7 @@ export const faqs = [
   },
   {
     q: "Who is organising the conference?",
-    a: "PEARL 2027 is organised by AIESEC in Sri Lanka.",
+    a: "PEARL 2027 is an international AIESEC conference organised by AIESEC in Sri Lanka.",
   },
   {
     q: "When and where is it?",
@@ -206,7 +229,7 @@ export const faqs = [
   },
   {
     q: "How much is the delegate fee?",
-    a: "The fee and what it covers will be published when registration opens.",
+    a: "The fee and what it covers will be announced on this site.",
   },
   {
     q: "Do I need a visa?",
@@ -214,10 +237,10 @@ export const faqs = [
   },
   {
     q: "Can I get an invitation letter?",
-    a: "Details on requesting an invitation letter will be shared with registration information.",
+    a: "Details on requesting an invitation letter will be announced on this site. If you need one urgently, use the Contact page.",
   },
   {
-    q: "What if I have dietary or access needs?",
-    a: "Tell us when you register so the organising team can plan for them.",
+    q: "Should I tell you about dietary or access needs?",
+    a: "Yes, we want to know. Email the organising team from the Contact page so they can plan for you.",
   },
 ];

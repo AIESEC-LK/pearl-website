@@ -2,8 +2,9 @@
 
 /*
  * PEARL 2027 design system.
- * Colours come from the logo: ocean navy waves, lagoon teal leaf, lotus petals,
- * the coral "2027" and the pearl itself. Grounds stay flat; photographs carry the colour.
+ * Colours come from the logo: ocean navy waves, lagoon teal leaf, lotus petals, the coral "2027"
+ * and the pearl itself. The illustrations borrow Sri Lankan motifs: the makara thorana (dragon
+ * arch), sandakada pahana (moonstone), palapethi (lotus petal border) and araliya blossom.
  */
 @theme {
   --color-ocean-950: #04202f;
@@ -23,9 +24,9 @@
   --color-coral-300: #f4a68c;
   --color-coral-400: #ff8f6b;
   --color-saffron-300: #f6c45c;
-  --color-pearl: #fbf9f7;
-  --color-shell: #f3ece8;
-  --color-sand: #eadfd8;
+  --color-pearl: #fbf6ec;
+  --color-shell: #f5ead9;
+  --color-sand: #ecdcc4;
   --color-ink: #0b2433;
   --color-ink-soft: #47606e;
 
@@ -34,8 +35,8 @@
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage), "Segoe UI", system-ui, sans-serif;
-  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-stick), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-yaldevi), "Segoe UI", system-ui, sans-serif;
 }
 
 @layer base {
@@ -78,9 +79,8 @@
   h3,
   legend {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 96;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.005em;
     text-wrap: balance;
   }
 
@@ -122,26 +122,29 @@
   }
 
   .h-hero {
-    font-size: clamp(2.75rem, 1.2rem + 5.4vw, 6.5rem);
-    font-weight: 600;
-    letter-spacing: -0.038em;
-    line-height: 0.95;
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 1.6rem + 6.2vw, 7.25rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 0.9;
+    text-transform: uppercase;
   }
 
   .h-section {
-    font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.7rem + 3.9vw, 5.25rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 0.94;
+    text-transform: uppercase;
   }
 
   .h-card {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 96;
-    font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.625rem);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
   }
 
   .lead {
@@ -158,10 +161,9 @@
 
   .numeral {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 96;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
     line-height: 1;
   }
 
@@ -304,36 +306,6 @@
     }
   }
 
-  /* Form fields */
-  .field {
-    display: block;
-    width: 100%;
-    min-height: 3.25rem;
-    margin-top: 0.5rem;
-    border: 1.5px solid rgb(8 47 69 / 0.22);
-    border-radius: 0.625rem;
-    background: #fff;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    color: var(--color-ink);
-    transition:
-      border-color 140ms var(--ease-ui),
-      box-shadow 140ms var(--ease-ui);
-  }
-
-  .field:hover {
-    border-color: rgb(8 47 69 / 0.4);
-  }
-
-  .field:focus {
-    border-color: var(--color-lagoon-600);
-    box-shadow: 0 0 0 3px rgb(22 112 122 / 0.18);
-    outline: none;
-  }
-
-  .field[aria-invalid="true"] {
-    border-color: var(--color-lotus-600);
-  }
 }
 
 /* ---------- The hero's entrance: once on load, about 1.1 s ---------- */
@@ -428,5 +400,182 @@
   *::after {
     animation: none !important;
     transition-property: color, background-color, border-color, opacity !important;
+  }
+}
+
+/* ---------- Sri Lankan ornament ---------- */
+
+/* Palapethi: the lotus petal border that edges temple paintings and moonstones. */
+.petal-border {
+  height: 1.375rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' fill='none' stroke='%23c92a4b' stroke-width='1.5'%3E%3Cpath d='M1 22C1 11 11 8 22 1c11 7 21 10 21 21M8 22c0-7 6-10 14-15 8 5 14 8 14 15M15 22c0-4 3-6 7-9 4 3 7 5 7 9M0 8q-4 4 0 8M0 1v5M44 1v5'/%3E%3C/svg%3E") 50% 100% / 2.75rem 1.375rem repeat-x;
+}
+
+/* The crimson sun that sits behind every illustration. */
+.sun {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #f0705a, var(--color-lotus-600) 55%, var(--color-lotus-700));
+}
+
+.ring-btn {
+  position: relative;
+  border-radius: 999px;
+  background: var(--color-lotus-600);
+  color: #fff;
+  box-shadow:
+    0 0 0 5px var(--color-ocean-950),
+    0 0 0 7px var(--color-saffron-300);
+  transition: box-shadow 200ms var(--ease-ui), background-color 200ms var(--ease-ui);
+}
+
+.ring-btn:hover {
+  background: var(--color-lotus-700);
+  box-shadow:
+    0 0 0 5px var(--color-ocean-950),
+    0 0 0 7px var(--color-saffron-300),
+    0 0 2.5rem 0.5rem rgb(246 196 92 / 0.4);
+}
+
+/* ---------- Header: clear over the opening scene, solid everywhere else ---------- */
+
+.site-header {
+  background: var(--color-pearl);
+  color: var(--color-ocean-900);
+}
+
+.site-header .mark-light {
+  display: none;
+}
+
+body:has(.scene:not([data-past])) .site-header:not([data-open]) {
+  border-color: transparent;
+  background: transparent;
+  color: #fff;
+
+  & .mark-light {
+    display: block;
+  }
+
+  & .mark-dark {
+    display: none;
+  }
+}
+
+/* ---------- The gate: a welcome screen, once per visit ---------- */
+
+html:has(.gate:not([hidden], [data-leaving])) {
+  overflow: hidden;
+}
+
+.gate {
+  transition: opacity 800ms var(--ease-ui), transform 900ms var(--ease-ui), visibility 0s 900ms;
+}
+
+.gate[data-leaving] {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+/* ---------- The opening scene: through the makara thorana to Sigiriya ---------- */
+
+.site-header {
+  transition: background-color 250ms var(--ease-ui), color 250ms var(--ease-ui);
+}
+
+.scene {
+  --p: 0;
+  height: 300svh;
+  margin-top: calc(var(--header-h) * -1);
+}
+
+.scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(#04202f 0%, #0f3f5c 12%, #9c3a58 26%, #f08a5d 38%);
+}
+
+.scene-sun {
+  position: absolute;
+  top: calc(34% - var(--p) * 14%);
+  left: 50%;
+  width: 52svh;
+  aspect-ratio: 1;
+  transform: translate(-50%, -14%) scale(calc(0.8 + var(--p) * 0.5));
+  box-shadow: 0 0 8rem 1rem rgb(240 112 90 / 0.45);
+}
+
+.scene-land {
+  transform: scale(calc(1.02 + var(--p) * 0.1));
+  transform-origin: 50% 100%;
+}
+
+.scene-gate {
+  position: absolute;
+  bottom: -1.5%;
+  left: 50%;
+  width: max(66svh, min(100vw, 158svh));
+  max-width: none;
+  opacity: clamp(0, 4.3 - var(--p) * 7, 1);
+  transform: translateX(-50%) scale(calc(1 + var(--p) * var(--p) * 7));
+  transform-origin: 50% 72%;
+}
+
+.scene-hello {
+  opacity: clamp(0, 1 - var(--p) * 5, 1);
+  transform: translateY(calc(var(--p) * -6rem));
+}
+
+.scene-host {
+  opacity: clamp(0, (var(--p) - 0.55) * 6, 1);
+}
+
+.scene-title {
+  text-shadow: 0 2px 0 rgb(4 32 47 / 0.6), 0 0 2.5rem rgb(4 32 47 / 0.75);
+}
+
+/* ---------- Araliya petals drifting down the page ---------- */
+
+.petal {
+  position: absolute;
+  top: -3rem;
+  left: var(--x);
+  width: var(--s);
+  opacity: 0;
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+
+  8%,
+  85% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), 108vh, 0) rotate(var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal {
+    animation: drift var(--t) linear var(--d) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: 100svh;
+  }
+
+  .scene-host {
+    display: none;
   }
 }

@@ -1,165 +1,121 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
-import { Highlights } from "@/components/Highlights";
+import { ClosingBand } from "@/components/ClosingBand";
+import { EnterGate } from "@/components/EnterGate";
+import { IntroScene } from "@/components/IntroScene";
+import { Moonstone } from "@/components/Moonstone";
 import { PhotoChapters } from "@/components/PhotoChapters";
 import { Pillars } from "@/components/Pillars";
 import { RegisterButton } from "@/components/RegisterButton";
-import { RegisterSection } from "@/components/RegisterSection";
 import { WordHighlight } from "@/components/WordHighlight";
 import { event } from "@/lib/content";
-import { photos } from "@/lib/photos";
-import wordmark from "@/public/brand/wordmark-light.png";
-
-const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
+import araliya from "@/public/art/araliya.webp";
+import dagoba from "@/public/art/dagoba.webp";
+import dancer from "@/public/art/dancer.webp";
+import hills from "@/public/art/hills.webp";
+import tusker from "@/public/art/tusker.webp";
+import logo from "@/public/brand/logo-full.png";
 
 export default function Home() {
-  const facts = [
-    ["Dates", event.dateLabel ?? "To be announced"],
-    ["Venue", event.venue ?? "To be announced"],
-    ["Host", event.host],
-  ];
-
   return (
     <>
-      {/* Screen 1: what PEARL is, where, and the one thing to do */}
-      <section
-        aria-labelledby="hero-title"
-        className="on-dark relative isolate flex min-h-[max(38rem,calc(100svh-var(--header-h)))] flex-col justify-end overflow-hidden bg-ocean-950 text-white"
-      >
-        <div className="enter-media absolute inset-0 -z-10">
-          <Image
-            src={photos.hero.src}
-            alt={photos.hero.alt}
-            fill
-            preload
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover object-[30%_50%]"
-          />
-          {/* Darkens the lower left, where the words sit, so they read on any screen */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(4_32_47/0.94)_0%,rgb(4_32_47/0.6)_42%,rgb(4_32_47/0.05)_75%)]" />
-          <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgb(4_32_47/0.55),rgb(4_32_47/0)_60%)] lg:block" />
-        </div>
+      <EnterGate>
+        <Moonstone className="h-[min(92svh,110vw)] w-auto" />
+      </EnterGate>
 
-        <div className="shell grid gap-12 pt-28 pb-10 sm:pb-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16">
-          <div className="lg:col-span-8">
+      <div data-behind-gate>
+        <IntroScene />
+
+        {/* What PEARL is, and the one thing to do */}
+        <section
+          aria-labelledby="hero-title"
+          className="relative isolate flex min-h-[max(38rem,calc(100svh-var(--header-h)))] flex-col items-center overflow-hidden"
+        >
+          <Image src={hills} alt="" sizes="100vw" className="absolute inset-x-0 bottom-20 -z-20 h-[30%] w-full object-cover object-top opacity-30" />
+          <div className="absolute inset-x-0 bottom-0 -z-20 h-48 bg-linear-to-t from-ocean-950 from-50% to-transparent" />
+          <Image src={araliya} alt="" sizes="(min-width: 768px) 34vw, 60vw" className="absolute top-0 left-0 -z-10 w-[58vw] max-w-[32rem] md:w-[33vw]" />
+          <Image src={tusker} alt="A perahera tusker in crimson and gold" sizes="(min-width: 768px) 27vw, 45vw" className="absolute bottom-18 left-[2%] -z-10 w-[42vw] max-w-[25rem] md:bottom-21 md:w-[min(25vw,44svh)]" />
+          <Image src={dagoba} alt="A white dagoba with a golden spire" sizes="(min-width: 768px) 25vw, 40vw" className="absolute right-[2%] bottom-18 -z-10 w-[40vw] max-w-[23rem] md:bottom-21 md:w-[min(22vw,42svh)] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]" />
+
+          <div className="shell flex flex-col items-center pt-24 text-center md:pt-12">
             <h1 id="hero-title">
-              <span className="enter-line">
-                <span>
-                  <Image src={wordmark} alt={event.name} preload sizes="(min-width: 640px) 24rem, 75vw" className="h-auto w-[min(75vw,24rem)]" />
-                </span>
-              </span>
-              <span className="h-hero mt-6 block sm:mt-8">
-                <span className="enter-line">
-                  <span style={delay(1)}>The regional AIESEC</span>
-                </span>
-                <span className="enter-line">
-                  <span style={delay(2)}>
-                    conference in <span className="text-coral-300">Sri Lanka</span>
-                  </span>
-                </span>
-              </span>
+              <Image src={logo} alt={`${event.name} Sri Lanka. ${event.fullName}`} sizes="(min-width: 768px) 27rem, 80vw" className="h-auto w-[min(78vw,50svh,27rem)]" />
             </h1>
-            <p className="lead enter-fade mt-7 max-w-xl text-white/85" style={delay(0)}>
-              {event.fullName}: partnership meetings, joint planning and leadership sessions for AIESEC entities
-              across the region.
+            <p className="lead mt-6 font-semibold text-ocean-900">The international AIESEC conference in Sri Lanka</p>
+            <p className="mt-1 text-ocean-900">
+              {event.dateLabel || event.venue
+                ? `${event.dateLabel ?? "Dates to be announced"}, ${event.venue ?? "venue to be announced"}`
+                : "Dates and venue will be announced soon"}
             </p>
-            <div className="enter-fade mt-9 flex flex-wrap gap-3" style={delay(1)}>
-              <RegisterButton className="btn btn-primary btn-lg" />
-              <Link href="/agenda" className="btn btn-light btn-lg">
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <RegisterButton className="btn btn-primary btn-lg px-10" />
+              <Link href="/agenda" className="btn btn-outline btn-lg bg-pearl">
                 See the agenda
-                <Arrow />
               </Link>
             </div>
           </div>
+          <p className="mt-auto w-full px-4 pt-72 pb-5 text-center font-display text-[clamp(1.5rem,3.4vw,3.25rem)] leading-none font-bold tracking-[0.08em] text-white uppercase md:pt-10">
+            The pearl of the Indian Ocean
+          </p>
+        </section>
 
-          <dl className="enter-fade grid grid-cols-3 border-t border-white/25 lg:col-span-4 lg:grid-cols-1" style={delay(2)}>
-            {facts.map(([label, value]) => (
-              <div key={label} className="py-4 pr-3 lg:flex lg:items-baseline lg:justify-between lg:gap-6 lg:border-b lg:border-white/15 lg:pr-0">
-                <dt className="text-sm text-white/65">{label}</dt>
-                <dd className="mt-1 font-semibold lg:mt-0 lg:text-right">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+        <section aria-labelledby="meet-title" className="relative isolate overflow-hidden">
+          <Moonstone className="absolute top-1/2 -right-60 -z-10 w-[58rem] max-w-none -translate-y-1/2 text-coral-500/20" />
+          <div className="shell section grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <h2 id="meet-title" className="h-hero text-ocean-950">
+                Where leaders <span className="text-lotus-600">meet</span>
+              </h2>
+              <p className="lead mt-7 max-w-lg text-ink-soft">
+                {event.fullName}. Days of partnership meetings, joint planning and leadership sessions, and evenings
+                full of music, dance and food from home.
+              </p>
+              <Link href="/about" className="btn btn-primary btn-lg mt-8">
+                Discover PEARL
+                <Arrow />
+              </Link>
+            </div>
+            <div className="relative mx-auto aspect-square w-full max-w-[38rem]">
+              <div className="sun absolute inset-[9%]" />
+              <div className="absolute inset-[4%] rounded-full border border-lotus-600/40" />
+              <Image src={dancer} alt="A Kandyan dancer leaping in a silver headdress" sizes="(min-width: 1024px) 38rem, 90vw" className="absolute inset-0 size-full object-contain" />
+            </div>
+          </div>
+        </section>
 
-      {/* Moment: the reason for the name, lit word by word */}
-      <section
-        aria-labelledby="why-title"
-        className="on-dark section section-screen flex flex-col justify-center bg-ocean-900 text-white"
-      >
-        <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <h2 id="why-title" className="text-2xl font-semibold text-coral-300 lg:col-span-3 lg:pt-3">
-            Why Sri Lanka
-          </h2>
-          <div className="lg:col-span-9">
+        {/* The reason for the name, lit word by word */}
+        <section aria-labelledby="why-title" className="on-dark section relative isolate overflow-hidden bg-ocean-950 text-white">
+          <Moonstone className="absolute top-1/2 -right-72 -z-10 w-[60rem] max-w-none -translate-y-1/2 text-white/10" />
+          <div className="shell">
+            <h2 id="why-title" className="text-3xl font-semibold text-saffron-300">
+              Why Sri Lanka
+            </h2>
             <WordHighlight
-              className="font-display text-[clamp(1.875rem,1.05rem+3vw,3.875rem)] leading-[1.06] font-medium tracking-[-0.03em] [font-variation-settings:'opsz'_96]"
+              className="mt-7 max-w-5xl font-display text-[clamp(2.25rem,1.3rem+3.8vw,4.75rem)] leading-[1.02] font-semibold"
               text="Sri Lanka has long been called the *Pearl* *of* *the* *Indian* *Ocean*, a meeting point for people travelling between shores. In 2027 it brings AIESEC leaders together to do the same."
             />
-            <div className="mt-12 flex flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-md text-white/75">
-                PEARL is built around three commitments: stronger partnerships, faster growth in exchange, and leaders
-                who think as a region.
-              </p>
-              <Link href="/about" className="btn btn-light shrink-0 self-start sm:self-auto">
-                Read about PEARL
-                <Arrow />
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* The three commitments */}
-      <section aria-labelledby="pillars-title" className="section section-screen">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-              <h2 id="pillars-title" className="h-section">
-                Three things you will work on
-              </h2>
-              <p className="lead mt-6 max-w-md text-ink-soft">
-                Each main day of the conference focuses on one of them, so every entity leaves with partners, practices
-                and plans.
-              </p>
-            </div>
-          </div>
-          <div className="lg:col-span-7">
+        <section aria-labelledby="pillars-title" className="pb-28">
+          <div aria-hidden="true" className="petal-border rotate-180" />
+          <div className="shell pt-20 sm:pt-24">
+            <h2 id="pillars-title" className="h-section mb-12 max-w-3xl text-ocean-950">
+              Three things you will <span className="text-lotus-600">work on</span>
+            </h2>
             <Pillars />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Highlights of the programme, led by photographs */}
-      <section aria-labelledby="highlights-title" className="section bg-shell">
-        <div className="shell">
-          <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <h2 id="highlights-title" className="h-section lg:col-span-7">
-              Moments on the programme
-            </h2>
-            <div className="lg:col-span-5">
-              {event.agendaIsDraft && <p className="text-ink-soft">The programme is still being finalised.</p>}
-              <Link href="/agenda" className="link mt-3 inline-flex items-center gap-2 font-semibold text-ocean-900">
-                See the agenda
-                <Arrow />
-              </Link>
-            </div>
-          </div>
-          <Highlights />
-        </div>
-      </section>
+        <PhotoChapters
+          id="island"
+          title="Sri Lanka beyond the conference"
+          intro="Stay a few days longer. Beaches, misty tea country and ancient cities are all within reach."
+        />
 
-      {/* Moment: the island in four photographs */}
-      <PhotoChapters
-        id="island"
-        title="Sri Lanka beyond the conference"
-        intro="Stay a few days longer. Beaches, misty tea country and ancient cities are all within reach."
-      />
-
-      <RegisterSection />
+        <ClosingBand />
+      </div>
     </>
   );
 }

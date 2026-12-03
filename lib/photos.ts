@@ -1,13 +1,8 @@
 import type { StaticImageData } from "next/image";
-import aboutDancer from "@/public/photos/about-dancer.jpg";
-import agendaHillTrain from "@/public/photos/agenda-hill-train.jpg";
-import closeMirissa from "@/public/photos/close-mirissa.jpg";
 import coastGalleFort from "@/public/photos/coast-galle-fort.jpg";
 import colomboNight from "@/public/photos/colombo-night.jpg";
 import galaSunset from "@/public/photos/gala-sunset.jpg";
-import guideStiltFishers from "@/public/photos/guide-stilt-fishers.jpg";
 import heritageSigiriya from "@/public/photos/heritage-sigiriya.jpg";
-import heroAdamsPeak from "@/public/photos/hero-adams-peak.jpg";
 import hillsNineArch from "@/public/photos/hills-nine-arch.jpg";
 import openingDrummers from "@/public/photos/opening-drummers.jpg";
 import villageDancers from "@/public/photos/village-dancers.jpg";
@@ -45,11 +40,6 @@ function commons(author: string, license: string, file: string): Photo["credit"]
 }
 
 export const photos = {
-  hero: {
-    src: heroAdamsPeak,
-    alt: "Sunrise over misty mountains from the summit of Sri Pada, with Buddhist flags in the wind",
-    credit: commons("Eli Solidum", "CC BY-SA 4.0", "Sunrise from the top of Sri Pada (Adam's Peak) Sri Lanka.jpg"),
-  },
   coast: {
     src: coastGalleFort,
     alt: "The ramparts of Galle Fort and its lighthouse at sunset",
@@ -84,26 +74,6 @@ export const photos = {
     src: galaSunset,
     alt: "Sunset over the sea at Galle Face, Colombo",
     credit: commons("Mayooresan", "CC BY-SA 3.0", "Sunset at Galle Face Colombo.JPG"),
-  },
-  about: {
-    src: aboutDancer,
-    alt: "A Kandyan dancer in a silver headdress, one arm outstretched",
-    credit: commons("Philip Nalangan", "CC BY-SA 4.0", "Kandyan Dance Kandy Sri Lanka 1.jpg"),
-  },
-  agenda: {
-    src: agendaHillTrain,
-    alt: "A train winding through tea country, passengers leaning from its doors",
-    credit: commons("Philip Nalangan", "CC BY 4.0", "Sri Lanka Railways 1.jpg"),
-  },
-  guide: {
-    src: guideStiltFishers,
-    alt: "Stilt fishermen perched on poles in the surf near Galle",
-    credit: commons("Jakub Hałun", "CC BY 4.0", "Fishermen practicing traditional stilt fishing near Galle, southern Sri Lanka, 20260207 1419 9448.jpg"),
-  },
-  close: {
-    src: closeMirissa,
-    alt: "Turquoise water breaking over rocks at Mirissa on the south coast",
-    credit: commons("Abishek Palraj", "CC BY-SA 4.0", "Mirissa beach, Srilanka.jpg"),
   },
 } satisfies Record<string, Photo>;
 

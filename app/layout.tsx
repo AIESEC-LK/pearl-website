@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Stick_No_Bills, Yaldevi } from "next/font/google";
+import { Petals } from "@/components/Petals";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { event } from "@/lib/content";
 import "./globals.css";
 
-// Headings: a grotesque with an optical-size axis, set large and tight beside the deco wordmark.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
+// Both typefaces come from Sri Lanka's Mooniak and cover Sinhala as well as Latin.
+// Headings: modelled on the island's hand-stencilled "Stick No Bills" wall notices.
+const display = Stick_No_Bills({
+  variable: "--font-stick",
+  subsets: ["latin", "sinhala"],
 });
 
 // Running text.
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
+const text = Yaldevi({
+  variable: "--font-yaldevi",
+  subsets: ["latin", "sinhala"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     default: `${event.name} Sri Lanka`,
     template: `%s | ${event.name}`,
   },
-  description: `${event.fullName}. A regional AIESEC conference organised by ${event.host}.`,
+  description: `${event.fullName}. The international AIESEC conference in Sri Lanka, organised by ${event.host}.`,
 };
 
 export const viewport: Viewport = {
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${bricolage.variable} ${jakarta.variable} antialiased`}
+      className={`${display.variable} ${text.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col">
         <a
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Petals />
       </body>
     </html>
   );

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ClosingBand } from "@/components/ClosingBand";
+import { Highlights } from "@/components/Highlights";
 import { PageHero } from "@/components/PageHero";
 import { Pillars } from "@/components/Pillars";
-import { RegisterSection } from "@/components/RegisterSection";
 import { event } from "@/lib/content";
-import { photos } from "@/lib/photos";
+import dancer from "@/public/art/dancer.webp";
 import logo from "@/public/brand/logo-full.png";
 
 export const metadata: Metadata = {
@@ -15,7 +16,13 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHero title="About PEARL" intro={`${event.fullName}, hosted by ${event.host}.`} photo={photos.about} focus="50% 30%" />
+      <PageHero
+        title="About"
+        accent="Pearl"
+        local={{ si: "අප ගැන", ta: "எங்களைப் பற்றி" }}
+        intro={`${event.name} is the international AIESEC conference in Sri Lanka: ${event.fullName}, hosted by ${event.host}.`}
+        art={{ src: dancer, alt: "A Kandyan ves dancer leaping in silver headdress and white pleated cloth" }}
+      />
 
       <section aria-labelledby="name-title" className="section">
         <div className="shell grid items-center gap-12 lg:grid-cols-12">
@@ -46,25 +53,30 @@ export default function About() {
       </section>
 
       <section aria-labelledby="goals-title" className="section bg-shell">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <h2 id="goals-title" className="h-section lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-              Our goals
-            </h2>
-          </div>
-          <div className="lg:col-span-7">
-            <Pillars />
-          </div>
+        <div className="shell">
+          <h2 id="goals-title" className="h-section mb-12 text-ocean-950">
+            Our goals
+          </h2>
+          <Pillars />
         </div>
       </section>
 
-      <section aria-labelledby="aiesec-title" className="section">
+      <section aria-labelledby="highlights-title" className="section">
+        <div className="shell">
+          <h2 id="highlights-title" className="h-section mb-12 text-ocean-950">
+            Moments to look forward to
+          </h2>
+          <Highlights />
+        </div>
+      </section>
+
+      <section aria-labelledby="aiesec-title" className="section bg-shell">
         <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-12">
           <h2 id="aiesec-title" className="h-section lg:col-span-5">
             About AIESEC
           </h2>
           <div className="lead space-y-5 text-ink-soft lg:col-span-7">
-            <p className="font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-tight font-medium tracking-[-0.02em] text-ocean-900 [font-variation-settings:'opsz'_96]">
+            <p className="font-display text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-tight font-semibold text-ocean-900">
               AIESEC is a global, youth-run organisation founded in 1948.
             </p>
             <p>
@@ -78,7 +90,7 @@ export default function About() {
         </div>
       </section>
 
-      <RegisterSection />
+      <ClosingBand />
     </>
   );
 }

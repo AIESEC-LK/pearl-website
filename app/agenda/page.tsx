@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { ClosingBand } from "@/components/ClosingBand";
 import { PageHero } from "@/components/PageHero";
-import { RegisterSection } from "@/components/RegisterSection";
 import { agenda, event } from "@/lib/content";
-import { photos } from "@/lib/photos";
+import drummer from "@/public/art/drummer.webp";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -12,7 +12,13 @@ export const metadata: Metadata = {
 export default function Agenda() {
   return (
     <>
-      <PageHero title="Agenda" intro="From arrival to the closing gala, one day at a time." photo={photos.agenda} focus="50% 40%">
+      <PageHero
+        title="The"
+        accent="agenda"
+        local={{ si: "න්‍යාය පත්‍රය", ta: "நிகழ்ச்சி நிரல்" }}
+        intro="From arrival to the closing gala, one day at a time."
+        art={{ src: drummer, alt: "A Kandyan drummer playing the geta beraya" }}
+      >
         <nav aria-label="Jump to a day">
           <ul className="flex flex-wrap gap-2">
             {agenda.map((d, i) => (
@@ -45,7 +51,7 @@ export default function Agenda() {
               className="grid gap-6 border-b border-ocean-900/15 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12"
             >
               <div className="flex items-baseline gap-5 lg:col-span-5 lg:block">
-                <p aria-hidden="true" className="numeral text-7xl text-coral-500 sm:text-8xl lg:text-[8.5rem]">
+                <p aria-hidden="true" className="numeral text-7xl text-lotus-600 sm:text-8xl lg:text-[8.5rem]">
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <div className="lg:mt-6">
@@ -65,7 +71,7 @@ export default function Agenda() {
                       {i + 1}.{j + 1}
                     </span>
                     <div>
-                      <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">{s.title}</h3>
+                      <h3 className="font-display text-2xl font-semibold sm:text-3xl">{s.title}</h3>
                       <p className="mt-1.5 text-ink-soft">{s.note}</p>
                     </div>
                   </li>
@@ -76,7 +82,7 @@ export default function Agenda() {
         </div>
       </div>
 
-      <RegisterSection />
+      <ClosingBand />
     </>
   );
 }

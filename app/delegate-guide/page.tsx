@@ -4,7 +4,7 @@ import { ClosingBand } from "@/components/ClosingBand";
 import { IslandExplorer } from "@/components/IslandExplorer";
 import { PageHero } from "@/components/PageHero";
 import { event, guide, travelFacts } from "@/lib/content";
-import train from "@/public/art/train.webp";
+import welcome from "@/public/art/welcome.webp";
 
 export const metadata: Metadata = {
   title: "Delegate Guide",
@@ -19,7 +19,7 @@ export default function DelegateGuide() {
         accent="guide"
         local={{ si: "මාර්ගෝපදේශය", ta: "வழிகாட்டி" }}
         intro="What to sort out before you fly to Sri Lanka, and what to expect when you land."
-        art={{ src: train, alt: "A blue train crossing the Nine Arch Bridge near Ella" }}
+        art={{ src: welcome, alt: "A Sri Lankan woman in a crimson sari, offering betel leaves to welcome guests" }}
       />
 
       <section aria-labelledby="basics-title" className="section">

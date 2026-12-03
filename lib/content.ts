@@ -19,8 +19,11 @@ export const event = {
   /** e.g. "Bentota, Sri Lanka" */
   venue: null as string | null,
 
-  /** Address of the sign-up form. While this is null, the Register buttons lead to an "opens soon" notice. */
-  registerUrl: null as string | null,
+  /** The sign-up form, as shared with members. Only active AIESEC members can open it. */
+  registerUrl: "https://click.aiesec.lk/pearl/pearl-registration-form-2027",
+  /** The same Google Form, shown inside the Register page. If the link above moves to a new form, change this too. */
+  registerEmbedUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSd0W-mg8bZLQw33mK3-XYBcp1ScxKq73x4BODa94_KNUjHWnw/viewform?embedded=true",
 
   /** While true, the Agenda page says "coming soon". Set to false once the programme is final, to show it. */
   agendaIsDraft: true,
@@ -92,8 +95,8 @@ export const pillars = [
   },
 ] as const;
 
-/** `photo` names a picture in lib/photos.ts; null shows the PEARL emblem instead. */
-export const highlights: { title: string; text: string; photo: PhotoKey | null }[] = [
+/** `photo` names a picture in lib/photos.ts. */
+export const highlights: { title: string; text: string; photo: PhotoKey }[] = [
   {
     title: "Opening ceremony",
     text: "A Sri Lankan welcome with drummers, dancers and the lighting of the traditional oil lamp.",
@@ -102,7 +105,7 @@ export const highlights: { title: string; text: string; photo: PhotoKey | null }
   {
     title: "Partnership meetings",
     text: "Focused one-to-one and group meetings to plan exchange cooperation.",
-    photo: null,
+    photo: "meetings",
   },
   {
     title: "Global Village",
@@ -112,7 +115,7 @@ export const highlights: { title: string; text: string; photo: PhotoKey | null }
   {
     title: "Sri Lankan night",
     text: "An evening of Sri Lankan music, dance and food.",
-    photo: "evening",
+    photo: "night",
   },
 ];
 

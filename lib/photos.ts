@@ -1,16 +1,17 @@
 import type { StaticImageData } from "next/image";
+import momentMeetings from "@/public/art/moment-meetings.webp";
+import momentNight from "@/public/art/moment-night.webp";
+import momentOpening from "@/public/art/moment-opening.webp";
+import momentVillage from "@/public/art/moment-village.webp";
 import coastGalleFort from "@/public/photos/coast-galle-fort.jpg";
 import colomboNight from "@/public/photos/colombo-night.jpg";
-import galaSunset from "@/public/photos/gala-sunset.jpg";
 import heritageSigiriya from "@/public/photos/heritage-sigiriya.jpg";
 import hillsNineArch from "@/public/photos/hills-nine-arch.jpg";
-import openingDrummers from "@/public/photos/opening-drummers.jpg";
-import villageDancers from "@/public/photos/village-dancers.jpg";
 
 /**
  * Every photograph on the site, with its alt text and licence.
  *
- * These are licensed stand-ins from Wikimedia Commons, chosen to show Sri Lanka and its
+ * The photographs are licensed stand-ins from Wikimedia Commons, chosen to show Sri Lanka and its
  * traditions. None of them shows PEARL itself. Replace them with photographs from AIESEC in
  * Sri Lanka events as they become available, and update the credit (or set it to null for
  * photographs the organisers own).
@@ -60,21 +61,11 @@ export const photos = {
     alt: "Colombo's towers lit up at night and reflected in Beira Lake",
     credit: commons("Thilina Alagiyawanna", "CC0", "Park and Skyscrapers around Beira Lake in Colombo in Sri Lanka at Night.jpg"),
   },
-  opening: {
-    src: openingDrummers,
-    alt: "Drummers in traditional dress at a perahera in Kandy, lit by a fire torch",
-    credit: commons("Omar AV", "CC BY 3.0", "Pere hare festival - panoramio (1).jpg"),
-  },
-  village: {
-    src: villageDancers,
-    alt: "Dancers in blue costumes turning mid-step during a Kandyan dance performance",
-    credit: commons("Philip Nalangan", "CC BY-SA 4.0", "Kandyan Kandy Dance 1.jpg"),
-  },
-  evening: {
-    src: galaSunset,
-    alt: "Sunset over the sea at Galle Face, Colombo",
-    credit: commons("Mayooresan", "CC BY-SA 3.0", "Sunset at Galle Face Colombo.JPG"),
-  },
+  // 3D scenes made for this site, so there is no one to credit
+  opening: { src: momentOpening, alt: "Golden oil lamps with their flames lit, and araliya flowers at their feet", credit: null },
+  meetings: { src: momentMeetings, alt: "Strands of gold and pearls woven together around one large pearl", credit: null },
+  village: { src: momentVillage, alt: "A blue and gold globe inside golden rings, with coloured lights behind it", credit: null },
+  night: { src: momentNight, alt: "A Kandyan drum in gold and red silk, under a sky of lanterns", credit: null },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;

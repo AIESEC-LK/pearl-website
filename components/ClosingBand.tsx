@@ -3,6 +3,7 @@ import Link from "next/link";
 import { event } from "@/lib/content";
 import land from "@/public/art/land.webp";
 import { Countdown } from "./Countdown";
+import { RegisterButton } from "./RegisterButton";
 
 /** The close of a page: registration, and who to ask. */
 export function ClosingBand() {
@@ -17,12 +18,10 @@ export function ClosingBand() {
       <div className="absolute inset-0 -z-10 bg-ocean-950/45" />
       <div className="shell flex min-h-[min(46rem,88svh)] flex-col items-center justify-center py-24 text-center">
         <h2 id="register-title" className="h-section scene-title max-w-3xl">
-          {event.registerUrl ? "Save your place at PEARL" : "Registration opens soon"}
+          Save your place at PEARL
         </h2>
         <p className="lead scene-title mt-5 max-w-xl">
-          {event.registerUrl
-            ? "Sign up now and start planning your trip to Sri Lanka."
-            : "The dates, venue and sign-up form will be announced here. Until then, the team is happy to help."}
+          Registration is open for active AIESEC members. Sign up now and start planning your trip to Sri Lanka.
         </p>
         {event.startDate && (
           <div className="mt-10 w-full max-w-lg">
@@ -30,11 +29,7 @@ export function ClosingBand() {
           </div>
         )}
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          {event.registerUrl && (
-            <a href={event.registerUrl} className="btn btn-primary btn-lg">
-              Register
-            </a>
-          )}
+          <RegisterButton className="btn btn-primary btn-lg px-10" />
           <Link href="/contact" className="btn btn-light btn-lg bg-ocean-950/50">
             Contact the team
           </Link>

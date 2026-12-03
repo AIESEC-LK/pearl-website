@@ -61,10 +61,11 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="highlights-title" className="section">
+      {/* Sits above the drifting petals, so nothing crosses the pictures */}
+      <section aria-labelledby="highlights-title" className="on-dark relative z-[41] bg-[#020a11] py-16 text-white lg:py-10">
         <div className="shell">
-          <h2 id="highlights-title" className="h-section mb-12 text-ocean-950">
-            Moments to look forward to
+          <h2 id="highlights-title" className="h-section mb-8">
+            Moments to <span className="text-saffron-300">look forward to</span>
           </h2>
           <Highlights />
         </div>

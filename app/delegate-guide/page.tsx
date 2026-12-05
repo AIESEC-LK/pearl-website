@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Arrow } from "@/components/Arrow";
 import { ClosingBand } from "@/components/ClosingBand";
 import { IslandExplorer } from "@/components/IslandExplorer";
+import { MapLink } from "@/components/MapLink";
 import { PageHero } from "@/components/PageHero";
-import { event, guide, travelFacts } from "@/lib/content";
+import { guide, travelFacts } from "@/lib/content";
 import welcome from "@/public/art/welcome.webp";
 
 export const metadata: Metadata = {
@@ -29,8 +30,9 @@ export default function DelegateGuide() {
               Travel basics
             </h2>
             <p className="mt-6 max-w-sm text-ink-soft">
-              Venue directions and airport transfer details will be added once the venue is announced.
+              The conference is at Carolina Beach Resort near Chilaw, on the west coast. It is about 45 km north of the airport, roughly 1 to 1.5 hours by road. Airport transfer details will be added here.
             </p>
+            <MapLink className="mt-4 text-lg text-ocean-900" />
           </div>
           <dl className="grid border-t border-ocean-900/15 sm:grid-cols-2 lg:col-span-8">
             {travelFacts.map((f) => (
@@ -81,7 +83,7 @@ export default function DelegateGuide() {
       <section aria-labelledby="explore-title" className="section">
         <div className="shell">
           <h2 id="explore-title" className="h-section mb-12 max-w-3xl lg:mb-16">
-            Around {event.venue ?? "the island"}
+            Around the island
           </h2>
           <IslandExplorer />
         </div>

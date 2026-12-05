@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 import momentMeetings from "@/public/art/moment-meetings.webp";
+import momentLesson from "@/public/art/moment-lesson.webp";
 import momentNight from "@/public/art/moment-night.webp";
+import momentObt from "@/public/art/moment-obt.webp";
 import momentOpening from "@/public/art/moment-opening.webp";
 import momentVillage from "@/public/art/moment-village.webp";
 import coastGalleFort from "@/public/photos/coast-galle-fort.jpg";
@@ -64,6 +66,8 @@ export const photos = {
   // 3D scenes made for this site, so there is no one to credit
   opening: { src: momentOpening, alt: "Golden oil lamps with their flames lit, and araliya flowers at their feet", credit: null },
   meetings: { src: momentMeetings, alt: "Strands of gold and pearls woven together around one large pearl", credit: null },
+  lesson: { src: momentLesson, alt: "An open book with a pearl of light above it, ringed by one jewel for each of the 17 Global Goals", credit: null },
+  obt: { src: momentObt, alt: "A golden compass resting on a coil of climbing rope", credit: null },
   village: { src: momentVillage, alt: "A blue and gold globe inside golden rings, with coloured lights behind it", credit: null },
   night: { src: momentNight, alt: "A Kandyan drum in gold and red silk, under a sky of lanterns", credit: null },
 } satisfies Record<string, Photo>;

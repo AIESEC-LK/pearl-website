@@ -20,8 +20,11 @@ export function ClosingBand() {
         <h2 id="register-title" className="h-section scene-title max-w-3xl">
           Save your place at PEARL
         </h2>
-        <p className="lead scene-title mt-5 max-w-xl">
-          Registration is open for active AIESEC members. Sign up now and start planning your trip to Sri Lanka.
+        <p className="lead scene-title mt-5 max-w-2xl">
+          <span className="block">
+            {event.dateLabel}, {event.venue}
+          </span>
+          <span className="mt-1.5 block">Registration is open for active AIESEC members.</span>
         </p>
         {event.startDate && (
           <div className="mt-10 w-full max-w-lg">

@@ -5,6 +5,7 @@ import { Arrow } from "@/components/Arrow";
 import { ClosingBand } from "@/components/ClosingBand";
 import { Compass } from "@/components/Compass";
 import { Journey } from "@/components/Journey";
+import { KeyDetails } from "@/components/KeyDetails";
 import { PhotoChapters } from "@/components/PhotoChapters";
 import { Pillars } from "@/components/Pillars";
 import { RegisterButton } from "@/components/RegisterButton";
@@ -44,6 +45,8 @@ export default function Home() {
         </div>
       </Journey>
 
+      <KeyDetails />
+
       <section aria-labelledby="meet-title" className="relative isolate overflow-hidden">
         <Compass className="absolute top-1/2 -right-60 -z-10 w-[58rem] max-w-none -translate-y-1/2 text-coral-500/25" />
         <div className="shell section grid items-center gap-12 lg:grid-cols-2">
@@ -52,8 +55,7 @@ export default function Home() {
               Where leaders <span className="text-lotus-600">meet</span>
             </h2>
             <p className="lead mt-7 max-w-lg text-ink-soft">
-              {event.fullName}. Days of partnership meetings, joint planning and leadership sessions, and evenings
-              full of music, dance and food from home.
+              {event.fullName}. A 5-day experience that connects people, ideas and opportunities across borders.
             </p>
             <Link href="/about" className="btn btn-primary btn-lg mt-8">
               Discover PEARL

@@ -13,11 +13,14 @@ export const event = {
   host: "AIESEC in Sri Lanka",
 
   /** Start of the conference, with the Sri Lankan offset, e.g. "2027-03-12T09:00:00+05:30" */
-  startDate: null as string | null,
+  startDate: "2027-02-02T00:00:00+05:30" as string | null,
   /** Human readable, e.g. "12 to 16 March 2027" */
-  dateLabel: null as string | null,
+  dateLabel: "2 to 6 February 2027" as string | null,
   /** e.g. "Bentota, Sri Lanka" */
-  venue: null as string | null,
+  venue: "Carolina Beach Resort, Chilaw" as string | null,
+  venueMapUrl: "https://www.google.com/maps/search/?api=1&query=Carolina%20Beach%20Resort%20%26%20Spa%20Chilaw",
+  duration: "5 days",
+  fee: { regular: "$290", earlyBird: "$265" },
 
   /** The sign-up form, as shared with members. Only active AIESEC members can open it. */
   registerUrl: "https://click.aiesec.lk/pearl/pearl-registration-form-2027",
@@ -98,14 +101,14 @@ export const pillars = [
 /** `photo` names a picture in lib/photos.ts. */
 export const highlights: { title: string; text: string; photo: PhotoKey }[] = [
   {
-    title: "Opening ceremony",
-    text: "A Sri Lankan welcome with drummers, dancers and the lighting of the traditional oil lamp.",
-    photo: "opening",
+    title: "IR Spaces",
+    text: "Meet entities from around the world and build exchange partnerships together.",
+    photo: "meetings",
   },
   {
-    title: "Partnership meetings",
-    text: "Focused one-to-one and group meetings to plan exchange cooperation.",
-    photo: "meetings",
+    title: "World's Largest Lesson",
+    text: "Bring the Global Goals to young people, side by side with delegates from many countries.",
+    photo: "lesson",
   },
   {
     title: "Global Village",
@@ -113,7 +116,12 @@ export const highlights: { title: string; text: string; photo: PhotoKey }[] = [
     photo: "village",
   },
   {
-    title: "Sri Lankan night",
+    title: "OBT",
+    text: "Outbound training: outdoor team challenges that build trust.",
+    photo: "obt",
+  },
+  {
+    title: "Sri Lankan Night",
     text: "An evening of Sri Lankan music, dance and food.",
     photo: "night",
   },
@@ -236,11 +244,15 @@ export const faqs = [
   },
   {
     q: "When and where is it?",
-    a: "The dates and venue will be published on this site once they are confirmed.",
+    a: "PEARL 2027 runs for five days, from 2 to 6 February 2027, at Carolina Beach Resort near Chilaw, Sri Lanka.",
+  },
+  {
+    q: "What is on the programme?",
+    a: "IR Spaces, World's Largest Lesson, Global Village, OBT (outbound training) and Sri Lankan Night. The full agenda will be published on this site.",
   },
   {
     q: "How much is the delegate fee?",
-    a: "The fee and what it covers will be announced on this site.",
+    a: "The delegate fee is $290, or $265 with the early bird offer.",
   },
   {
     q: "Do I need a visa?",
